@@ -12,6 +12,7 @@ import LocationMap from './components/LocationMap';
 import MemoryShare from './components/MemoryShare';
 import Guestbook from './components/Guestbook';
 import RsvpForm from './components/RsvpForm';
+import LetterEnvelope from './components/LetterEnvelope';
 import { useLanguage } from './LanguageContext';
 import { Menu, X, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -68,6 +69,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-brand-primary relative linen-texture selection:bg-brand-accent/20 selection:text-brand-accent">
+
+      <LetterEnvelope
+        celebrant={celebrant}
+        monogram={config.monagramInitials}
+        onOpen={() => window.scrollTo({ top: 0 })}
+      />
       
       <AudioPlayer />
       <GoogleAnalytics />
