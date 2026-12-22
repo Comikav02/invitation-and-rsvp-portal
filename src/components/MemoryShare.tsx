@@ -10,8 +10,9 @@ export default function MemoryShare({ bgClass }: { bgClass?: string; key?: React
   if (!config.sections?.memoryShare) return null;
 
   const handleTelegramLink = () => {
-    trackEvent('join_telegram', 'engagement', config.telegramUrl || 'https://t.me/AbruhasetKalkidanWeddingMemories');
-    window.open(config.telegramUrl || 'https://t.me/AbruhasetKalkidanWeddingMemories', '_blank');
+    if (!config.telegramUrl) return;
+    trackEvent('join_telegram', 'engagement', config.telegramUrl);
+    window.open(config.telegramUrl, '_blank');
   };
 
   return (
@@ -45,7 +46,7 @@ export default function MemoryShare({ bgClass }: { bgClass?: string; key?: React
             </h2>
             <div className="h-[1px] w-16 bg-brand-accent/30 mx-auto opacity-85" />
             <p className="font-body text-sm text-brand-cream/85 max-w-sm mx-auto leading-relaxed">
-              {t('memoryShare.desc', 'Please share all snapshots you capture during our wedding program to our combined Telegram live channel.')}
+              {t('memoryShare.desc', 'Share your favourite snapshots from the birthday party with the family!')}
             </p>
 
             <div className="pt-4">

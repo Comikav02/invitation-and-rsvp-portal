@@ -21,8 +21,7 @@ describe('SaveTheDate Component Language Tests', () => {
       },
     },
     language: 'en',
-    groom: 'Groom',
-    bride: 'Bride',
+    celebrant: 'Yuveen',
     t: (key: string, fallback: string) => fallback,
   };
 

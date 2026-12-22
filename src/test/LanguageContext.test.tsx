@@ -6,13 +6,12 @@ import { DEFAULT_CONFIG } from '../config';
 
 // Temporary testing component to consume context
 function TestUser() {
-  const { groom, bride, language, setLanguage, t } = useLanguage();
+  const { celebrant, language, setLanguage, t } = useLanguage();
   return (
     <div>
-      <span data-testid="groom">{groom}</span>
-      <span data-testid="bride">{bride}</span>
+      <span data-testid="celebrant">{celebrant}</span>
       <span data-testid="lang">{language}</span>
-      <span data-testid="trans-and">{t('common.and')}</span>
+      <span data-testid="trans-title">{t('common.websiteTitle')}</span>
       <button data-testid="btn-am" onClick={() => setLanguage('am')}>
         Amharic
       </button>
@@ -40,14 +39,13 @@ describe('LanguageContext system tests', () => {
 
     // Verify loading transitions out and defaults are resolved
     await waitFor(() => {
-      expect(screen.getByTestId('groom')).toBeInTheDocument();
+      expect(screen.getByTestId('celebrant')).toBeInTheDocument();
     });
 
     // Default configuration values
-    expect(screen.getByTestId('groom').textContent).toBe(DEFAULT_CONFIG.groomName?.en || 'Abruhaset');
-    expect(screen.getByTestId('bride').textContent).toBe(DEFAULT_CONFIG.brideName?.en || 'Kalkidan');
+    expect(screen.getByTestId('celebrant').textContent).toBe(DEFAULT_CONFIG.celebrantName?.en || 'Yuveen');
     expect(screen.getByTestId('lang').textContent).toBe('en');
-    expect(screen.getByTestId('trans-and').textContent).toBe('common.and'); // Since translations are empty in defaults
+    expect(screen.getByTestId('trans-title').textContent).toBe("Yuveen's 1st Birthday");
   });
 
   it('should correctly parse successfully loaded languages and support language swaps if enabled', async () => {
@@ -67,19 +65,17 @@ multilingual:
 `;
 
     const enYamlMock = `
-groomName: "Abruhaset"
-brideName: "Kalkidan"
+celebrantName: "Yuveen"
 translations:
   common:
-    and: "and"
+    websiteTitle: "Yuveen's 1st Birthday"
 `;
 
     const amYamlMock = `
-groomName: "አብሩሃሴት"
-brideName: "ቃልኪዳን"
+celebrantName: "ዩቪን"
 translations:
   common:
-    and: "እና"
+    websiteTitle: "የዩቪን 1ኛ ልደት"
 `;
 
     vi.spyOn(global, 'fetch').mockImplementation((url) => {
@@ -106,11 +102,11 @@ translations:
     );
 
     await waitFor(() => {
-      expect(screen.getByTestId('groom').textContent).toBe('Abruhaset');
+      expect(screen.getByTestId('celebrant').textContent).toBe('Yuveen');
     });
 
     expect(screen.getByTestId('lang').textContent).toBe('en');
-    expect(screen.getByTestId('trans-and').textContent).toBe('and');
+    expect(screen.getByTestId('trans-title').textContent).toBe("Yuveen's 1st Birthday");
 
     // Click language option to toggle to Amharic ("am")
     screen.getByTestId('btn-am').click();
@@ -120,7 +116,7 @@ translations:
       expect(screen.getByTestId('lang').textContent).toBe('am');
     });
 
-    expect(screen.getByTestId('groom').textContent).toBe('አብሩሃሴት');
-    expect(screen.getByTestId('trans-and').textContent).toBe('እና');
+    expect(screen.getByTestId('celebrant').textContent).toBe('ዩቪን');
+    expect(screen.getByTestId('trans-title').textContent).toBe('የዩቪን 1ኛ ልደት');
   });
 });

@@ -66,10 +66,10 @@ export default function Guestbook({ bgClass }: { bgClass?: string; key?: React.K
         {/* Unified standard header */}
         <div className="text-center space-y-4 mb-20 max-w-2xl mx-auto">
           <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-accent font-bold block animate-fade-in">
-            {config.sectionConfigs?.guestbook?.title?.[language] || t('memoryShare.wishLabel', 'Leave a Wish')}
+            {config.sectionConfigs?.guestbook?.title?.[language] || t('memoryShare.wishLabel', 'Birthday Wishes')}
           </span>
           <h2 className="font-serif text-3xl md:text-5xl text-brand-primary font-light tracking-wide leading-tight">
-            {config.sectionConfigs?.guestbook?.subtitle?.[language] || t('memoryShare.wishTitle', 'Signing the Guestbook')}
+            {config.sectionConfigs?.guestbook?.subtitle?.[language] || t('memoryShare.wishTitle', 'Leave a Birthday Wish')}
           </h2>
           <div className="h-[1px] w-16 bg-[#E5E2D9] mx-auto opacity-80" />
         </div>
@@ -78,7 +78,7 @@ export default function Guestbook({ bgClass }: { bgClass?: string; key?: React.K
           
           <div className="lg:col-span-12 xl:col-span-5 space-y-6">
             <p className="font-body text-base text-[#4A4A4A]/70 text-center lg:text-left max-w-sm mx-auto lg:mx-0">
-              {t('memoryShare.wishDesc', 'Write your congratulations note below to send your blessing directly.')}
+              {t('memoryShare.wishDesc', 'Write a sweet birthday note below.')}
             </p>
 
             <motion.form 
@@ -99,14 +99,14 @@ export default function Guestbook({ bgClass }: { bgClass?: string; key?: React.K
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder={t('memoryShare.placeholderName', 'e.g. Grandma Helen')}
+                  placeholder={t('memoryShare.placeholderName', 'e.g. Aunty Maya')}
                   className="w-full bg-brand-cream/30 border border-[#E5E2D9] rounded-2xl px-4 py-3 text-sm font-sans focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/10 transition-all text-brand-primary"
                 />
               </div>
 
               <div className="space-y-1">
                 <label htmlFor="gb-wish" className="font-sans text-[10px] uppercase tracking-wider text-brand-primary/60 font-bold block ml-1 mb-1">
-                  {t('memoryShare.inputWish', 'Congratulatory Wish')}
+                  {t('memoryShare.inputWish', 'Your Birthday Wish')}
                 </label>
                 <textarea
                   id="gb-wish"
@@ -114,7 +114,7 @@ export default function Guestbook({ bgClass }: { bgClass?: string; key?: React.K
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder={t('memoryShare.placeholderWish', 'Writing your warm words here...')}
+                  placeholder={t('memoryShare.placeholderWish', 'Write your sweet birthday wish here...')}
                   className="w-full bg-brand-cream/30 border border-[#E5E2D9] rounded-2xl px-4 py-3 text-sm font-body focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/10 transition-all text-brand-primary min-h-[100px]"
                 />
               </div>
@@ -136,7 +136,7 @@ export default function Guestbook({ bgClass }: { bgClass?: string; key?: React.K
                 <span>
                   {isSubmitting 
                     ? t('memoryShare.sending', 'Sending Wish...') 
-                    : t('memoryShare.btnSend', 'Send Love & Wish')
+                    : t('memoryShare.btnSend', 'Send Birthday Wish')
                   }
                 </span>
               </motion.button>
@@ -144,7 +144,7 @@ export default function Guestbook({ bgClass }: { bgClass?: string; key?: React.K
               {showSuccess && (
                 <p className="font-sans text-[11px] text-brand-accent font-bold text-center animate-fade-in flex items-center justify-center gap-1.5 pt-1">
                   <Sparkles className="w-3.5 h-3.5 text-brand-accent animate-spin" />
-                  <span>{t('memoryShare.success', 'Wish posted successfully! Thank you.')}</span>
+                  <span>{t('memoryShare.success', 'Birthday wish sent! Thank you for celebrating.')}</span>
                 </p>
               )}
             </motion.form>
@@ -152,14 +152,14 @@ export default function Guestbook({ bgClass }: { bgClass?: string; key?: React.K
 
           <div className="lg:col-span-12 xl:col-span-7 space-y-6">
             <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-accent font-bold block text-center lg:text-left">
-              {t('memoryShare.familyLabel', 'Family Registry')}
+              {t('memoryShare.familyLabel', 'With Love')}
             </span>
             <div className="text-center lg:text-left">
               <h3 className="font-serif text-2xl md:text-3xl text-brand-primary font-light">
-                {t('memoryShare.familyTitle', 'Family Blessing Notes')}
+                {t('memoryShare.familyTitle', 'Notes from Family & Friends')}
               </h3>
               <p className="font-body text-sm text-brand-primary/70 mt-2">
-                {t('memoryShare.familyDesc', 'Blessings and wisdom conveyed by our loving parents.')}
+                {t('memoryShare.familyDesc', 'Sweet birthday wishes from family and friends celebrating the first year.')}
               </p>
             </div>
             

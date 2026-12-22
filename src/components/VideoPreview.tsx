@@ -39,10 +39,10 @@ export default function VideoPreview({ bgClass }: { bgClass?: string; key?: Reac
       <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
         <div className="space-y-4 mb-12">
           <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-accent font-bold block animate-fade-in">
-            {config.sectionConfigs?.videopreview?.title?.[language] || t('videoPreview.label', 'Our Love Story Captured')}
+            {config.sectionConfigs?.videopreview?.title?.[language] || t('videoPreview.label', 'First Year Highlights')}
           </span>
           <h2 className="font-serif text-3xl md:text-5xl text-brand-primary font-light tracking-wide leading-tight">
-            {config.sectionConfigs?.videopreview?.subtitle?.[language] || t('videoPreview.title', 'Pre-Wedding Moments')}
+            {config.sectionConfigs?.videopreview?.subtitle?.[language] || t('videoPreview.title', 'Magical Moments')}
           </h2>
           <div className="h-[1px] w-16 bg-[#E5E2D9] mx-auto opacity-80" />
         </div>
@@ -62,7 +62,7 @@ export default function VideoPreview({ bgClass }: { bgClass?: string; key?: Reac
                 id="youtube-preview-player"
                 className="absolute inset-0 w-full h-full"
                 src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(typeof window !== 'undefined' ? window.location.origin : '')}`}
-                title="Pre-wedding Cinematic Video Preview"
+                title="Birthday Video Preview"
                 frameBorder="0"
                 allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

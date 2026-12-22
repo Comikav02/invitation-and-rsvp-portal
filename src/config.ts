@@ -4,8 +4,7 @@ export interface MultilingualLanguage {
 }
 
 export interface ConfigType {
-  groomName: Record<string, string>;
-  brideName: Record<string, string>;
+  celebrantName: Record<string, string>;
   monagramInitials: string;
   countdownTarget: string;
   weddingDate: Record<string, string>;
@@ -81,25 +80,23 @@ export interface ConfigType {
 }
 
 export const DEFAULT_CONFIG: ConfigType = {
-  groomName: { en: "Groom", am: "ሙሽራ" },
-  brideName: { en: "Bride", am: "ሙሽሪት" },
-  monagramInitials: "G&B",
-  countdownTarget: "2027-09-20T16:00:00Z",
-  weddingDate: { en: "September 20, 2027", am: "መስከረም 10 ቀን 2020 ዓ.ም" },
-  weddingDateFormatted: { en: "Monday, Sept 20, 2027", am: "ሰኞ፣ መስከረም 10 ቀን 2020" },
-  weddingTime: { en: "4:00 PM UTC", am: "ከምሽቱ 12:00 ሰዓት ጀምሮ" },
-  venueName: { en: "Skylight Hotel Grand Ballroom", am: "የስካይላይት ሆቴል ታላቁ አዳራሽ (Grand Ballroom)" },
-  venueLocation: { en: "Bole Skylight Hotel", am: "ቦሌ ስካይላይት ሆቴል" },
+  celebrantName: { en: "Yuveen" },
+  monagramInitials: "Y",
+  countdownTarget: "2027-01-16T01:00:00Z",
+  weddingDate: { en: "16 January 2027" },
+  weddingDateFormatted: { en: "Saturday, 16 January 2027" },
+  weddingTime: { en: "11:00 AM (AEST)" },
+  venueName: { en: "Backyard of our home, 18 Chermside Street, Hendra" },
+  venueLocation: { en: "Backyard of our home, 18 Chermside Street, Hendra" },
   venueDescription: {
-    en: "Our wedding ceremony and reception is hosted at the magnificent Skylight Hotel.",
-    am: "የሰርግ ስነ-ስርዓታችን እና የእራት ግብዣችን በታላቁና ውብ በሆነው የቦሌ ስካይላይት ሆቴል ይከናወናል።"
+    en: "Join us to celebrate Yuveen's 1st Birthday! Let's make her first birthday extra special together!"
   },
-  addressQuery: "SKYLIGHT HOTEL GRAND BALLROOM",
+  addressQuery: "18 Chermside Street, Hendra",
   formspreeId: "xxxxxxxxx",
   googleSheetsRsvpUrl: "https://script.google.com/macros/s/AKffcfzfuUANOoVp_nqhz1aACI0S1Y717gFpPsWqgKrib-xviJtpfa6aq2RCFezD2uT-0NCT/exec",
-  backgroundMusicUrl: "https://github.com/TadiosAbebe/wedding-invitation-and-rsvp-portal/raw/refs/heads/main/public/music/abinet-agonafir-yewune.mp3",
-  youtubeVideoId: "kebq86BTZFA",
-  telegramUrl: "https://t.me/GroomAndBrideWeddingMemories",
+  backgroundMusicUrl: "",
+  youtubeVideoId: "",
+  telegramUrl: "",
   googleAnalyticsId: "",
   sections: {
     audioPlayer: true,
@@ -127,53 +124,53 @@ export const DEFAULT_CONFIG: ConfigType = {
   ],
   sectionConfigs: {
     story: {
-      title: { en: "Our Story", am: "የፍቅር ታሪካችን" },
-      subtitle: { en: "How we began", am: "ጅማሬያችን" },
-      showInNavBar: true
+      title: { en: "Yuveen's Story" },
+      subtitle: { en: "Our Little Fairy" },
+      showInNavBar: false
     },
     countdown: {
-      title: { en: "The Countdown", am: "የቀናት ቆጠራ" },
-      subtitle: { en: "Until We say 'I do'", am: "“ቃልኪዳን” እስክንገባ ድረስ" },
+      title: { en: "Counting Down" },
+      subtitle: { en: "Until Yuveen Turns One" },
       showInNavBar: false
     },
     videopreview: {
-      title: { en: "Pre-wedding Moments", am: "የፍቅር ታሪካችን በከፊል" },
-      subtitle: { en: "Our Love Story Captured", am: "የቅድመ-ሰርግ ልዩ ትዝታዎች" },
+      title: { en: "First Year Highlights" },
+      subtitle: { en: "Magical Moments" },
       showInNavBar: false
     },
     savethedate: {
-      title: { en: "The Date", am: "የግብዣ ወረቀት" },
-      subtitle: { en: "Reserve the Twentieth of September", am: "መስከረም አስርን ያስውቡልን" },
+      title: { en: "Save the Date" },
+      subtitle: { en: "A little fairy is turning One!\n16 January 2027" },
       showInNavBar: true
     },
     timeline: {
-      title: { en: "The Wedding Day", am: "የሰርጉ እለት" },
-      subtitle: { en: "Schedule of Events", am: "የመርሐግብር ሰሌዳ" },
-      showInNavBar: true
+      title: { en: "Party Schedule" },
+      subtitle: { en: "Order of Fun" },
+      showInNavBar: false
     },
     gallery: {
-      title: { en: "Our Memory Bank", am: "የማይረሱ ትዝታዎች" },
-      subtitle: { en: "Captured Moments", am: "የእኛ ውብ ትዝታዎች" },
+      title: { en: "Little Fairy Moments" },
+      subtitle: { en: "Yuveen's First Year" },
       showInNavBar: true
     },
     location: {
-      title: { en: "Location", am: "ስነ-ስፍራ" },
-      subtitle: { en: "Skylight Hotel Grand Ballroom", am: "የስካይላይት ሆቴል ታላቁ አዳራሽ" },
+      title: { en: "Party Location" },
+      subtitle: { en: "Backyard of our home" },
       showInNavBar: true
     },
     memoryshare: {
-      title: { en: "Share your Memories", am: "ትዝታዎን ያጋሩ" },
-      subtitle: { en: "Telegram Group Invitation", am: "የቴሌግራም የቀጥታ ትዝታ ማዕከል" },
+      title: { en: "Share Party Photos" },
+      subtitle: { en: "Birthday Memory Box" },
       showInNavBar: false
     },
     guestbook: {
-      title: { en: "Leave a Wish", am: "ምኞትዎን ይጻፉ" },
-      subtitle: { en: "Signing the Guestbook", am: "የእንግዳ ማስታወሻ መጻፊያ" },
-      showInNavBar: false
+      title: { en: "Birthday Wishes" },
+      subtitle: { en: "Leave a Wish for Yuveen" },
+      showInNavBar: true
     },
     rsvpform: {
-      title: { en: "The Invitation", am: "የግብዣ መቀበያ" },
-      subtitle: { en: "Kindly Respond", am: "እባክዎን ይመዝገቡ" },
+      title: { en: "Birthday RSVP" },
+      subtitle: { en: "Kindly Respond" },
       showInNavBar: true
     }
   },
@@ -198,8 +195,8 @@ export const DEFAULT_CONFIG: ConfigType = {
     "/images/hero02.jpg"
   ],
   introImages: {
-    engagement: "/images/groom04.jpg",
-    adventure: "/images/bride04.jpg"
+    engagement: "",
+    adventure: ""
   },
   galleryImages: [
     { 
@@ -270,92 +267,81 @@ export const DEFAULT_CONFIG: ConfigType = {
   familyRegistryNotes: [
     {
       id: "parent-1",
-      author: { en: "Groom's Father Blessing", am: "የሙሽራው አባት ምርቃት" },
-      text: { en: "We are overjoyed to welcome the bride into our family. May your love be a shining testament of commitment, mutual respect, and infinite blessings.", am: "ሙሽሪትን ወደ ቤተሰባችን በመቀበላችን ታላቅ ደስታ ይሰማናል። ፍቅራችሁ የጽናት፣ የመከባበር እና የዘላቂ በረከት ማረጋገጫ ይሁን።" },
-      role: { en: "Groom's Father", am: "የሙሽራው አባት" }
+      author: { en: "With Love from Mummy & Daddy" },
+      text: { en: "Our sweetest little fairy has brought so much sunshine, giggles, and wonder into our lives this past year. Let's make her first birthday extra special together!" },
+      role: { en: "Yuveen's Parents" }
     },
     {
       id: "parent-2",
-      author: { en: "Groom's Mother Blessing", am: "የሙሽራው እናት ምርቃት" },
-      text: { en: "May the Almighty bless your home with peace, endless laughter, and understanding. Keep your hearts unified as one, and build a household on sincerity and grace.", am: "ፈጣሪ ቤታችሁን በሰላም፣ በሳቅ እና በምክክር ይባርከው። ልባችሁን በአንድነት አጽኑ፤ ትዳራችሁን በቅንነት እና በሞገስ ገንቡ።" },
-      role: { en: "Groom's Mother", am: "የሙሽራው እናት" }
-    },
-    {
-      id: "parent-3",
-      author: { en: "Bride's Mother Blessing", am: "የሙሽሪት እናት ምርቃት" },
-      text: { en: "My heart overflows with love seeing my beautiful daughter and the groom step into this lifetime covenant. May you stand strong together, looking out for each other every single day.", am: "ልጄ እና ሙሽራው ይህንን የተቀደሰ የህይወት ቃልኪዳን ሲገቡ በማየቴ ልቤ በደስታ ይፈሳል። ሁልጊዜም እርስ በርስ እየተከባበራችሁና እየተደጋገፋችሁ በጽናት ቁሙ።" },
-      role: { en: "Bride's Mother", am: "የሙሽሪት እናት" }
-    },
-    {
-      id: "parent-4",
-      author: { en: "Bride's Father Blessing", am: "የሙሽሪት አባት ምርቃት" },
-      text: { en: "May the next phase of your life be filled with joy and blessing.", am: "ቀጣዩ የህይወት ምዕራፋችሁ በደስታና በበረከት የተሞላ ይሁን።" },
-      role: { en: "Bride's Father", am: "የሙሽሪት አባት" }
+      author: { en: "Warm Wishes" },
+      text: { en: "Leave a sweet birthday note on the left for little Yuveen to read and treasure as she grows up." },
+      role: { en: "Birthday Wishes Book" }
     }
   ],
   translations: {
     common: {
-      and: { en: "and", am: "እና" },
-      saveTheDate: { en: "Save the Date", am: "ቀኑን ያስቀምጡ" },
-      areGettingMarried: { en: "Are Getting Married", am: "የጋብቻ ስነ-ስርዓት" },
-      rsvpBtn: { en: "RSVP NOW", am: "ግብዣውን ይቀበሉ" },
-      viewMap: { en: "View Coordinates Map", am: "ካርታ ተመልከት" },
-      days: { en: "Days", am: "ቀናት" },
-      hours: { en: "Hours", am: "ሰዓታት" },
-      minutes: { en: "Minutes", am: "ደቂቃዎች" },
-      seconds: { en: "Seconds", am: "ሰከንዶች" },
-      languageSelected: { en: "English", am: "አማርኛ" }
+      websiteTitle: { en: "Yuveen's 1st Birthday" },
+      and: { en: "" },
+      saveTheDate: { en: "Save the Date" },
+      areGettingMarried: { en: "Join us to celebrate Yuveen's 1st Birthday" },
+      rsvpBtn: { en: "RSVP NOW" },
+      viewMap: { en: "View Map" },
+      days: { en: "Days" },
+      hours: { en: "Hours" },
+      minutes: { en: "Minutes" },
+      seconds: { en: "Seconds" },
+      languageSelected: { en: "English" }
     },
     hero: {
-      storyScroll: { en: "Our Story", am: "ስለ እኛ" },
-      saveDate: { en: "Save the Date", am: "እባኮትን ይህንን እለት ያውቁልን" }
+      storyScroll: { en: "Party Details" },
+      saveDate: { en: "A little fairy is turning One!" }
     },
     nav: {
-      story: { en: "Our Story", am: "የእኛ ታሪክ" },
-      calendar: { en: "Calendar", am: "ቀን መቁጠሪያ" },
-      timeline: { en: "Timeline", am: "መርሐግብር" },
-      gallery: { en: "Gallery", am: "የፎቶ ማዕከለ-ስዕላት" },
-      location: { en: "Location", am: "ስፍራ" },
-      guestbook: { en: "Guestbook", am: "ትዝታዎች" },
-      rsvp: { en: "RSVP", am: "ግብዣ መቀበያ" },
-      rsvpQuick: { en: "RSVP Now", am: "አሁኑኑ ይመዝገቡ" }
+      story: { en: "Story" },
+      calendar: { en: "Save the Date" },
+      timeline: { en: "Schedule" },
+      gallery: { en: "Gallery" },
+      location: { en: "Location" },
+      guestbook: { en: "Birthday Wishes" },
+      rsvp: { en: "RSVP" },
+      rsvpQuick: { en: "RSVP Now" }
     },
     intro: {
-      title: { en: "A Celebration of Love", am: "በፍቅር የታጀበ አሸንዳ" },
-      quote: { en: '"Once in a while, right in the middle of an ordinary life, love gives us a fairy tale."', am: '“አልፎ አልፎ፣ ከተለመደው የኑሮ መስመር መካከል፣ እውነተኛ ፍቅር ህይወትን የተዋበ ተረት ያደርገዋል።”' },
-      para1: { en: "We invite you to join us, our most cherished family and friends, as we exchange vows and begin our lifelong journey with one another. Your presence is the greatest gift of all as we embark on this beautiful new chapter together.", am: "እጅግ የምንወዳችሁና የምናከብራችሁ ቤተሰቦቻችንና ወዳጆቻችን፣ የዘላለም ቃልኪዳናችንን ስንፈጽም አብራችሁን እንድትሰነብቱ በታላቅ አክብሮት እንጋብዛለን። አዲሱን የህይወት ምዕራፋችንን ስንጀምር መገኘታችሁ ትልቅ ደስታ ይሆንልናል።" },
-      readBtn: { en: "Read Our Story", am: "የእኛን ታሪክ ያንብቡ" },
-      closeBtn: { en: "Close Story", am: "ታሪኩን ዝጋ" },
-      photo1Caption: { en: "The moment she said yes", am: "እሺ ያለችበት ያ ውብ ቅጽበት" },
-      photo2Caption: { en: "Laughter in the countryside", am: "አስደሳች ጉዞ" },
-      modalTitle: { en: "How We Met & Got Engaged", am: "የመጀመሪያው መገናኛ እና የጥያቄው ሰዓት" },
-      modalBody1: { en: "<strong>How We Met:</strong> Our paths first crossed in a crowded corner café in Bath. A brief and laughing realization became the foundation of our lifetime.", am: "<strong>እንዴት እንደተገናኘን፦</strong> በአንድ በተጨናነቀ የቡና መሸጫ ካፌ ውስጥ ነበር ለመጀመሪያ ጊዜ የተያየነው። ስህተቱን በሳቅና በቀልድ ከተረዳን በኋላ በዚያኑ እለት ለሰዓታት አውግተናል። ያቺ የሻይና ቡና መደባለቅ የህይወታችን መጀመሪያ ሆነች።" },
-      modalBody2: { en: "<strong>The Proposal:</strong> As the setting sun painted the sky in magnificent hues of salmon and soft violet. Under the shadow of an ancient stone archway, he pulled out a ring and asked her to spend the rest of her life with him. She said, 'A thousand times yes!'", am: "<strong>የጋብቻ ጥያቄ፦</strong> ጀንበር ሰማዩን ውብ በሆኑ ህብረ ቀለማት ስታስውበው፣ ተንበርክኮ የሚያምረውን ቀለበት አውጥቶ የህይወቷ አጋር እንድትሆን ጠየቃት። እሷም በደስታና በእንባ ታጅባ “መቶ ሺህ ጊዜ እሺ!” አለችው።" },
-      modalFooter: { en: '"And so the journey of a lifetime begins."', am: "“እንግዲህ የህይወት ዘመን ጉዞ በይፋ ተጀመረ።”" },
-      proposalSubtitle: { en: "THE PROPOSAL // 01", am: "የጥያቄው ሰዓት // 01" },
-      adventureSubtitle: { en: "THE ADVENTURE // 02", am: "ልዩ ጉዞ // 02" },
-      memoriesBadge: { en: "MEMORIES", am: "ትዝታዎች" },
-      engagementTitle: { en: "The Engagement", am: "የእጮኝነት ጊዜ" },
-      adventureTitle: { en: "The Adventure", am: "የእግር ጉዞ" }
+      title: { en: "A little fairy is turning One!" },
+      quote: { en: '"Let\'s make her first birthday extra special together!"' },
+      para1: { en: "Join us in the backyard of our home to celebrate Yuveen's 1st Birthday with love, laughter, fairy-garden magic, and sweet treats." },
+      readBtn: { en: "Read More" },
+      closeBtn: { en: "Close" },
+      photo1Caption: { en: "Our sweetest smile" },
+      photo2Caption: { en: "Growing up so fast" },
+      modalTitle: { en: "Yuveen's First Year" },
+      modalBody1: { en: "<strong>One Magical Year:</strong> Twelve months of tiny giggles, happy milestones, and endless cuddles." },
+      modalBody2: { en: "<strong>Come Celebrate:</strong> Saturday, 16 January 2027 at 11:00 AM in the backyard of our home, 18 Chermside Street, Hendra." },
+      modalFooter: { en: '"Let\'s make her first birthday extra special together!"' },
+      proposalSubtitle: { en: "FIRST SMILE // 01" },
+      adventureSubtitle: { en: "MILESTONES // 02" },
+      memoriesBadge: { en: "MEMORIES" },
+      engagementTitle: { en: "First Year" },
+      adventureTitle: { en: "Little Milestones" }
     },
     countdown: {
-      heading: { en: 'Until We Say "I Do"', am: "“ቃልኪዳን” እስክንገባ ድረስ" },
-      headingHappilyMarried: { en: "Happily Married For", am: "በጋብቻ የታጀበ ጣፋጭ ፍቅር ለ" },
-      label: { en: "The Countdown", am: "የቀናት ቆጠራ" },
-      days: { en: "Days", am: "ቀናት" },
-      hours: { en: "Hours", am: "ሰዓታት" },
-      minutes: { en: "Minutes", am: "ደቂቃዎች" },
-      seconds: { en: "Seconds", am: "ሰከንዶች" }
+      heading: { en: "Until Yuveen Turns One" },
+      headingHappilyMarried: { en: "Celebrating One Magical Year" },
+      label: { en: "Counting Down" },
+      days: { en: "Days" },
+      hours: { en: "Hours" },
+      minutes: { en: "Minutes" },
+      seconds: { en: "Seconds" }
     },
     videoPreview: {
-      label: { en: "Our Love Story Captured", am: "የፍቅር ጉዟችን በከፊል" },
-      title: { en: "Pre-Wedding Moments", am: "የቅድመ-ሰርግ ልዩ ትዝታዎች" },
-      tagline: { en: "A cinematic look into our journey of friendship, adventure, and mutual devotion.", am: "የፍቅር፣ የጓደኝነት እና የአንድነታችንን ጉዞ የሚያሳይ አጭር የቪዲዮ ትዝታ።" }
+      label: { en: "First Year Highlights" },
+      title: { en: "Magical Moments" },
+      tagline: { en: "A sweet look back at Yuveen's very first year." }
     },
     calendar: {
-      title: { en: "The Invitation", am: "የግብዣ ወረቀት" },
-      heading: { en: "Kindly Respond", am: "እባክዎን ይመዝገቡ" },
-      sub: { en: "Please respond to help us plan coordinates beautifully.", am: "ዝገጅቱን በሚገባ እንድናስተካክል እባክዎን ምላሽዎን ያሳውቁን።" },
+      title: { en: "Save the Date" },
+      heading: { en: "Kindly Respond" },
+      sub: { en: "Please RSVP to help us plan Yuveen's 1st birthday party. Let's make her first birthday extra special together!" },
       monthsEth: {
         en: "Meskerem,Tikimt,Hidar,Tahsas,Tir,Yekatit,Megabit,Miazia,Ginbot,Sene,Hamle,Nehase,Pagume",
         am: "መስከረም,ጥቅምት,ኅዳር,ታኅሣሥ,ጥር,የካቲት,መጋቢት,ሚያዝያ,ግንቦት,ሰኔ,ሐምሌ,ነሐሴ,ጳጉሜ"
@@ -364,116 +350,127 @@ export const DEFAULT_CONFIG: ConfigType = {
         en: "Su,Mo,Tu,We,Th,Fr,Sa",
         am: "እሑ,ሰኞ,ማክ,ረቡ,ሐሙ,ዓር,ቅዳ"
       },
-      addedSuccess: { en: "Added successfully!", am: "ተጨምሯል!" },
-      addToCalendar: { en: "Add to Calendar", am: "ቀጠሮ ያዙ" },
-      downloadIcsTip: { en: "• Downloads .ics file", am: "• የካላንደር ፋይል ያውርዱ" },
-      weddingOf: { en: "Wedding", am: "የሰርግ ክብረ በዓል" },
-      sundayCelebration: { en: "Sunday—The celebration begins.", am: "እሑድ—ክብረ በዓሉ ይጀምራል።" },
-      defaultSubtitle: { en: "Reserve the Twentieth\nof September", am: "ይህን እለት ያስቀምጡልን" }
+      addedSuccess: { en: "Added to calendar!" },
+      addToCalendar: { en: "Add to Calendar" },
+      downloadIcsTip: { en: "• Downloads .ics file" },
+      weddingOf: { en: "1st Birthday Party" },
+      sundayCelebration: { en: "Saturday, 16 January 2027 at 11:00 AM — Backyard of our home" },
+      defaultSubtitle: { en: "Save the Sixteenth\nof January" }
     },
     timeline: {
-      label: { en: "The Wedding Day", am: "የሰርጉ እለት" },
-      title: { en: "Schedule of Events", am: "የመርሐግብር ሰሌዳ" },
+      label: { en: "Party Schedule" },
+      title: { en: "Order of Fun" },
       events: [
         {
           id: "t1",
-          time: { en: "1:00 PM", am: "ከሰዓት 7:00 ሰዓት" },
-          title: { en: "Wedding Vows & Ceremony", am: "የቃልኪዳን መለዋወጥ ስነ-ስርዓት" },
-          description: { en: "The sacred marriage exchange and ring ceremony.", am: "ቀለበት በማጥለቅ የሚፈጸም ቅዱስ ስነ-ስርዓት።" },
+          time: { en: "11:00 AM" },
+          title: { en: "Welcome & Fairy Garden Arrival" },
+          description: { en: "Come say hello and settle into the backyard garden." },
           iconName: "Heart"
         },
         {
           id: "t2",
-          time: { en: "3:00 PM", am: "ከሰዓት 9:00 ሰዓት" },
-          title: { en: "Cocktail Reception & Photos", am: "የመስተንግዶ እና የፎቶ ሰዓት" },
-          description: { en: "Signature drinks and artisan canapés served fresh upon the lawns.", am: "ልዩ መጠጦች እና መክሰሶች የሚቀርቡበት ወቅት።" },
-          iconName: "Wine"
-        },
-        {
-          id: "t3",
-          time: { en: "5:30 PM", am: "ከምሽቱ 11:30 ሰዓት" },
-          title: { en: "Grand Dinner & Toasting", am: "የራት ግብዣ እና የምርቃት ስነ-ስርዓት" },
-          description: { en: "A beautifully curated three-course harvest banquet, accompanied by parental toast.", am: "የሚያምር የራት ግብዣ እና የወላጆች የምርቃት ንግግር።" },
+          time: { en: "12:00 PM" },
+          title: { en: "Birthday Lunch & Treats" },
+          description: { en: "Enjoy casual bites, refreshing drinks, and sweet snacks." },
           iconName: "Utensils"
         },
         {
-          id: "t4",
-          time: { en: "8:00 PM", am: "ከምሽቱ 2:00 ሰዓት" },
-          title: { en: "First Dance & Celebration", am: "የመጀመሪያ ዳንስ እና ጭፈራ" },
-          description: { en: "The newlyweds open the floor! Followed by pop dance numbers.", am: "ሙሽሮቹ የዳንስ መድረኩን ከፈቱ! አስደሳች ምሽት።" },
+          id: "t3",
+          time: { en: "1:00 PM" },
+          title: { en: "Cake Cutting & Photos" },
+          description: { en: "Sing Happy Birthday to Yuveen and capture special memories." },
           iconName: "Music"
         }
       ]
     },
     gallery: {
-      label: { en: "The Gallery", am: "የፎቶ ማዕከለ-ስዕላት" },
-      title: { en: "Our Moments", am: "የእኛ ውብ ትዝታዎች" },
-      all: { en: "View All", am: "ሁሉንም አሳይ" },
-      engagement: { en: "Engagement", am: "የማጨጫ ፎቶዎች" },
-      adventure: { en: "Adventure", am: "የእግር ጉዞ" },
-      moments: { en: "Wedding Moments", am: "አስደሳች ጊዜያት" },
-      of: { en: "of", am: "ከ" }
+      label: { en: "Little Fairy Moments" },
+      title: { en: "Yuveen's First Year" },
+      all: { en: "View All" },
+      engagement: { en: "Milestones" },
+      adventure: { en: "Smiles" },
+      moments: { en: "Fairy Garden" },
+      of: { en: "of" },
+      defaultImgTitle: { en: "Sweet Fairy Moment" },
+      defaultImgDesc: { en: "A special memory from Yuveen's first year" },
+      defaultImgTag: { en: "FIRST YEAR" },
+      expandPhoto: { en: "View Photo" },
+      archiveStatus: { en: "MOMENT {index} OF {total}" },
+      lightboxHeader: { en: "Photo Preview" }
     },
     location: {
-      label: { en: "The Location", am: "ስነ-ስፍራ" },
-      title: { en: "Feleke Teka Wedding Hall", am: "ፈለቀ ተካ የሰርግ አዳራሽ (Feleke Teka Wedding Hall)" },
-      pinLabel: { en: "The Venue Location", am: "የክብረ በዓሉ አድራሻ" },
-      byCarLabel: { en: "Travel By Vehicle", am: "በመኪና ለሚመጡ" },
-      byCarText: { en: "Secure parking is provided inside the north gates starting at 12:00 PM.", am: "ደህንነቱ የተጠበቀ የመኪና ማቆሚያ በውብ አዳራሽ ግቢ ተዘጋጅቷል።" },
-      addressLabel: { en: "Address", am: "አድራሻ" },
-      interactiveMap: { en: "Interactive Map", am: "ካርታ" },
-      clickToLoad: { en: "Click below to load the interactive venue map on this page", am: "ከተማ ማሳያ ካርታውን ለመጫን ከታች ይጫኑ" },
-      showMapBtn: { en: "View Map", am: "ካርታ አሳይ" }
+      label: { en: "Party Location" },
+      title: { en: "Backyard of our home" },
+      pinLabel: { en: "Dress Code: Casual Attire" },
+      byCarLabel: { en: "Dress Code" },
+      byCarText: { en: "Suggested colours: Beige, White, Blush Pink, Lavender, Sage Green." },
+      addressLabel: { en: "Address" },
+      interactiveMap: { en: "Interactive Map" },
+      clickToLoad: { en: "Click below to load the map for 18 Chermside Street, Hendra" },
+      showMapBtn: { en: "View Map" },
+      dressCode: {
+        label: { en: "Dress Code" },
+        attire: { en: "Casual Attire" },
+        coloursLabel: { en: "Suggested Colours" },
+        colours: [
+          { id: "beige", name: { en: "Beige" }, hex: "#E6D5C3" },
+          { id: "white", name: { en: "White" }, hex: "#FFFFFF" },
+          { id: "blush-pink", name: { en: "Blush Pink" }, hex: "#F4B6CF" },
+          { id: "lavender", name: { en: "Lavender" }, hex: "#D7BCE8" },
+          { id: "sage-green", name: { en: "Sage Green" }, hex: "#A9B98A" }
+        ]
+      }
     },
     memoryShare: {
-      label: { en: "Share Your Memories", am: "ትዝታዎን ያጋሩ" },
-      title: { en: "Telegram Live Memory Box", am: "የቴሌግራም የቀጥታ ትዝታ ማዕከል" },
-      desc: { en: "Please share all snapshots you capture during our wedding program to our combined Telegram live channel!", am: "እባክዎን በሰርጋችን ቀን የሚያነሱትን ማንኛውንም ድንቅ ፎቶግራፍ በቴሌግራም ግሩፓችን ያጋሩን!" },
-      btnText: { en: "Join Memory Box Group", am: "የቴሌግራም ግሩፑን ይቀላቀሉ" },
-      familyLabel: { en: "Family Registry", am: "የቤተሰብ መዝገብ" },
-      familyTitle: { en: "Family Blessing Notes", am: "የወላጆች የምርቃት ማስታወሻዎች" },
-      familyDesc: { en: "Blessings and wisdom conveyed by our loving parents, preserving generations of love.", am: "በተወዳጅ ወላጆቻችን የተላለፉ ውድ የምርቃት፣ የጥበብ እና የትዳር ምክሮች ስብስብ።" },
-      wishLabel: { en: "Leave a Wish", am: "ምኞትዎን ይጻፉ" },
-      wishTitle: { en: "Signing the Guestbook", am: "የእንግዳ ማስታወሻ መጻፊያ" },
-      wishDesc: { en: "Write your congratulations note below to send your blessing directly to our live inbox.", am: "መልካም ምኞትዎን ከታች ባለው ቅጽ ይጻፉልን። ምክርዎ እና በረከትዎ ለኛ ትልቅ ዋጋ አለው!" },
-      inputName: { en: "Your Name", am: "የእርስዎ ስም" },
-      inputEmail: { en: "Your Email Address", am: "የእርስዎ የኢሜል አድራሻ" },
-      inputWish: { en: "Congratulatory Wish", am: "የእንኳን ደስ አላችሁ መልክት" },
-      placeholderName: { en: "e.g. Grandma Helen", am: "ለምሳሌ፦ እማሆይ ዘውዲቱ" },
-      placeholderEmail: { en: "e.g. helen@example.com", am: "ለምሳሌ፦ client@domain.com" },
-      placeholderWish: { en: "Writing your warm words here...", am: "የመመረቂያ ፍቅሮን እዚህ ይጻፉ..." },
-      btnSend: { en: "Send Love & Wish", am: "ምኞቴን ላክ" },
-      success: { en: "Wish posted successfully! Thank you for the blessings.", am: "መልካም ምኞትዎ በተሳካ ሁኔታ ተልኳል! ስላደረጉልን ምርቃት እናመሰግናለን።" },
-      sending: { en: "Sending Wish...", am: "በመላክ ላይ..." },
-      errorGeneric: { en: "A network error occurred. Please try again.", am: "የመረብ ስህተት አጋጥሟል። እባክዎ እንደገና ይሞክሩ።" }
+      label: { en: "Share Party Photos" },
+      title: { en: "Birthday Memory Box" },
+      desc: { en: "Share your favourite snapshots from Yuveen's 1st birthday party with the family!" },
+      btnText: { en: "Open Memory Box" },
+      familyLabel: { en: "With Love" },
+      familyTitle: { en: "Notes for Little Yuveen" },
+      familyDesc: { en: "Sweet birthday wishes from family and friends celebrating her first year." },
+      wishLabel: { en: "Birthday Wishes" },
+      wishTitle: { en: "Leave a Wish for Yuveen" },
+      wishDesc: { en: "Let's make her first birthday extra special together! Write a sweet note below for Yuveen." },
+      inputName: { en: "Your Name" },
+      inputEmail: { en: "Your Email Address" },
+      inputWish: { en: "Your Birthday Wish" },
+      placeholderName: { en: "e.g. Aunty Maya" },
+      placeholderEmail: { en: "e.g. maya@example.com" },
+      placeholderWish: { en: "Write your sweet birthday wish for Yuveen here..." },
+      btnSend: { en: "Send Birthday Wish" },
+      success: { en: "Birthday wish sent! Thank you for celebrating Yuveen." },
+      sending: { en: "Sending Wish..." },
+      errorGeneric: { en: "A network error occurred. Please try again." }
     },
     rsvpForm: {
-      fullName: { en: "Full Name", am: "ሙሉ ስም" },
-      fullNamePl: { en: "e.g. Catherine Evans", am: "ለምሳሌ፦ ካትሪን ኢቫንስ" },
-      email: { en: "Email Address", am: "የኢሜል አድራሻ" },
-      attendingLabel: { en: "Will You Attend?", am: "በክብረ በዓሉ ላይ ይገኛሉ?" },
-      attendingYes: { en: "Gladly Accepts", am: "በደስታ እገኛለሁ" },
-      attendingNo: { en: "Regretfully Declines", am: "በማክበር እቀራለሁ" },
-      bringingGuest: { en: "Bringing a Guest?", am: "ከእርስዎ ጋር እንግዳ ያመጣሉ?" },
-      withGuest: { en: "Guest Included", am: "አዎ፣ ከአንድ አጃቢ ጋር" },
-      noGuest: { en: "No Plus One", am: "ብቻዬን እመጣለሁ" },
-      partySize: { en: "Total Party Size", am: "አጠቃላይ የሰዎች ብዛት" },
-      dietary: { en: "Dietary Options", am: "የምግብ ፍላጎት ምርጫ" },
-      dietaryPl: { en: "e.g. Vegetarian, Gluten-Free", am: "ለምሳሌ፦ የእፅዋት ተመጋቢ" },
-      song: { en: "Dance-floor Song Request", am: "ለዳንስ ሙዚቃ ምርጫ" },
-      songPl: { en: "Song Title & Artist", am: "የሙዚቃው ርዕስ እና ድምጻዊ" },
-      submit: { en: "Submit RSVP Details", am: "የምዝገባ ቅጹን ላክ" },
-      successHeading: { en: "Thank You, {name}!", am: "እናመሰግናለን፣ {name}!" },
-      successSub: { en: "Your response is safely recorded", am: "ምላሽዎ በተሳካ ሁኔታ ተመዝግቧል" },
-      digitalPass: { en: "DIGITAL RSVP PASS", am: "የዲጂታል መለያ መግቢያ" },
-      digitalPassLabel: { en: "ATTENDEE", am: "ተሳታፊ" },
-      partyLabel: { en: "PARTY SIZE", am: "የሰው ብዛት" },
-      dietaryLabel: { en: "DIETARY REQUEST", am: "የምግብ ፍላጎት" },
-      songLabel: { en: "SONG REQUESTED", am: "የተመረጠ ሙዚቃ" },
-      editBtn: { en: "Edit Response", am: "መረጃ አስተካክል" },
-      saving: { en: "Submitting RSVP...", am: "በመመዝገብ ላይ..." },
-      sheetStored: { en: "Sent to the organizers", am: "ለጉግል ስፕረድሽት ተልኳል" },
-      localStored: { en: "Saved Offline (Demo Mode)", am: "በስልክዎ ላይ ተቀምጧል" }
+      fullName: { en: "Full Name" },
+      fullNamePl: { en: "e.g. Sarah Fernando" },
+      email: { en: "Email Address" },
+      attendingLabel: { en: "Will You Join the Party?" },
+      attendingYes: { en: "Yes, We'll Be There!" },
+      attendingNo: { en: "Sorry, Can't Make It" },
+      bringingGuest: { en: "Coming with Family?" },
+      withGuest: { en: "Family / Guest Included" },
+      noGuest: { en: "Just Me" },
+      partySize: { en: "Total Number of Guests" },
+      dietary: { en: "Dietary Requirements" },
+      dietaryPl: { en: "e.g. Nut-free, Vegetarian, None" },
+      song: { en: "Kids / Party Song Request" },
+      songPl: { en: "Song Title & Artist" },
+      submit: { en: "Send Birthday RSVP" },
+      successHeading: { en: "Thank You, {name}!" },
+      successSub: { en: "Your birthday RSVP is recorded" },
+      digitalPass: { en: "PARTY RSVP PASS" },
+      digitalPassLabel: { en: "GUEST" },
+      partyLabel: { en: "GUESTS" },
+      dietaryLabel: { en: "DIETARY NOTES" },
+      songLabel: { en: "SONG REQUEST" },
+      editBtn: { en: "Edit RSVP" },
+      saving: { en: "Sending RSVP..." },
+      sheetStored: { en: "Sent to Yuveen's family" },
+      localStored: { en: "Saved Offline (Demo Mode)" }
     }
   },
   theme: {

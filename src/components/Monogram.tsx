@@ -7,7 +7,9 @@ interface MonogramProps {
 }
 
 export default function Monogram({ className = '', size = 160 }: MonogramProps) {
-  const { config } = useLanguage();
+  const { config, celebrant } = useLanguage();
+  const initials = config.monagramInitials || celebrant?.charAt(0)?.toUpperCase() || 'Y';
+  const fontSize = initials.length === 1 ? '64' : '48';
   return (
     <svg
       width={size}
@@ -38,15 +40,15 @@ export default function Monogram({ className = '', size = 160 }: MonogramProps) 
 
       <text
         x="100"
-        y="112"
+        y={initials.length === 1 ? '118' : '112'}
         fill="#C5A059"
         fontFamily="'Playfair Display', Georgia, serif"
-        fontSize="48"
+        fontSize={fontSize}
         fontWeight="300"
         textAnchor="middle"
         className="tracking-widest select-none"
       >
-        {config.monagramInitials || 'A&K'}
+        {initials}
       </text>
 
       <path

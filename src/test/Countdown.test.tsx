@@ -5,11 +5,11 @@ import Countdown from '../components/Countdown';
 
 // Mock the LanguageContext hooks to control countdownTarget inputs
 const mockConfig = {
-  countdownTarget: '2026-09-20T16:00:00Z',
+  countdownTarget: '2027-01-16T01:00:00Z',
   sectionConfigs: {
     countdown: {
-      title: { en: 'The Countdown' },
-      subtitle: { en: 'Until We Say "I Do"' },
+      title: { en: 'Counting Down' },
+      subtitle: { en: 'Until Yuveen Turns One' },
     },
   },
 };
@@ -42,11 +42,9 @@ describe('Countdown component tests', () => {
     vi.useRealTimers();
   });
 
-  it('correctly calculates remaining time blocks for a future wedding date', () => {
-    // Lock current time to exactly 2 days, 3 hours, 4 minutes and 5 seconds before 2026-09-20T16:00:00Z
-    // Target: 2026-09-20T16:00:00Z (Unix time: 1787328000000)
-    // Now: 2 days (172800000s) + 3 hours (10800000) + 4 minutes (240000) + 5 seconds (5000) before
-    const targetMs = new Date('2026-09-20T16:00:00Z').getTime();
+  it('correctly calculates remaining time blocks for a future birthday date', () => {
+    // Lock current time to exactly 2 days, 3 hours, 4 minutes and 5 seconds before 2027-01-16T01:00:00Z
+    const targetMs = new Date('2027-01-16T01:00:00Z').getTime();
     const diffMs = (2 * 24 * 3600 + 3 * 3600 + 4 * 60 + 5) * 1000;
     const nowMs = targetMs - diffMs;
     
@@ -55,8 +53,8 @@ describe('Countdown component tests', () => {
     render(<Countdown />);
 
     // Check title layout
-    expect(screen.getByText('The Countdown')).toBeInTheDocument();
-    expect(screen.getByText('Until We Say "I Do"')).toBeInTheDocument();
+    expect(screen.getByText('Counting Down')).toBeInTheDocument();
+    expect(screen.getByText('Until Yuveen Turns One')).toBeInTheDocument();
 
     // Verify day, hour, minute, second values
     expect(screen.getByText('02')).toBeInTheDocument(); // Days
@@ -65,17 +63,17 @@ describe('Countdown component tests', () => {
     expect(screen.getByText('05')).toBeInTheDocument(); // Seconds
   });
 
-  it('switches text structure to Happily Married if event time has already elapsed', () => {
-    // Set system time to 1 day after the wedding target
-    const targetMs = new Date('2026-09-20T16:00:00Z').getTime();
+  it('switches text structure to Celebrating One Magical Year if event time has already elapsed', () => {
+    // Set system time to 1 day after the birthday target
+    const targetMs = new Date('2027-01-16T01:00:00Z').getTime();
     const oneDayAfter = targetMs + 24 * 60 * 60 * 1000;
     
     vi.setSystemTime(new Date(oneDayAfter));
 
     render(<Countdown />);
 
-    // Verify it renders elapsed "Happily Married For" title context (as resolved by helper fallback)
-    expect(screen.getByText('Happily Married For')).toBeInTheDocument();
+    // Verify it renders elapsed "Celebrating One Magical Year" title context (as resolved by helper fallback)
+    expect(screen.getByText('Celebrating One Magical Year')).toBeInTheDocument();
     
     // Elapsed calculations
     expect(screen.getByText('01')).toBeInTheDocument(); // 1 day elapsed

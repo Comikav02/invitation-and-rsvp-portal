@@ -6,7 +6,7 @@ import { motion } from 'motion/react';
 import { getOptimizedImageProps } from '../imageUtils';
 
 export default function Hero() {
-  const { config, language, groom, bride, weddingDateFormatted, venueName, t } = useLanguage();
+  const { config, celebrant, weddingDateFormatted, venueName, t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const heroImages = config.heroImages || [];
@@ -40,10 +40,34 @@ export default function Hero() {
 
   const scrollToNextSection = () => {
     const sections = config.sections;
-    const targetId = sections?.story ? 'story-intro' : sections?.countdown ? 'countdown' : 'timeline';
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+    const sectionIdMap: Record<string, { enabled: boolean; id: string }> = {
+      countdown: { enabled: !!sections?.countdown, id: 'countdown' },
+      videopreview: { enabled: !!(sections?.videoPreview && config.youtubeVideoId), id: 'video-preview' },
+      savethedate: { enabled: !!sections?.saveTheDate, id: 'calendar' },
+      location: { enabled: !!sections?.location, id: 'location' },
+      timeline: { enabled: !!sections?.timeline, id: 'timeline' },
+      gallery: { enabled: !!sections?.gallery, id: 'gallery' },
+      memoryshare: { enabled: !!sections?.memoryShare, id: 'memories' },
+      guestbook: { enabled: !!sections?.guestbook, id: 'guestbook' },
+      rsvpform: { enabled: !!sections?.rsvpForm, id: 'rsvp' },
+    };
+
+    let targetId: string | undefined = sections?.story ? 'story-intro' : undefined;
+    if (!targetId) {
+      for (const name of config.sectionOrder || []) {
+        const entry = sectionIdMap[name.toLowerCase()];
+        if (entry?.enabled) {
+          targetId = entry.id;
+          break;
+        }
+      }
+    }
+
+    if (targetId) {
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -64,7 +88,7 @@ export default function Hero() {
               sizes="100vw"
               width={opt.width}
               height={opt.height}
-              alt="Beautiful Wedding Moments"
+              alt={`${celebrant}'s 1st Birthday Celebration`}
               className="w-full h-full object-cover select-none"
               loading={index === 0 ? 'eager' : 'lazy'}
               referrerPolicy="no-referrer"
@@ -98,7 +122,7 @@ export default function Hero() {
           transition={{ delay: 0.5, duration: 1 }}
           className="font-sans text-xs md:text-sm uppercase text-brand-gold font-medium mb-3 select-none"
         >
-          {t('hero.saveDate', 'Save the Date')}
+          {t('hero.saveDate', 'A little fairy is turning One!')}
         </motion.p>
         
         <motion.h1 
@@ -107,7 +131,7 @@ export default function Hero() {
           transition={{ delay: 0.7, duration: 0.9 }}
           className="font-serif text-4xl md:text-6xl text-brand-primary tracking-normal mb-2 leading-tight"
         >
-          {groom} <span className="text-brand-accent font-light font-sans text-xl md:text-3xl align-middle mx-1">{t('common.and', 'and')}</span> {bride}
+          {t('common.websiteTitle', `${celebrant}'s 1st Birthday`)}
         </motion.h1>
 
         <motion.p 
@@ -116,7 +140,7 @@ export default function Hero() {
           transition={{ delay: 0.9, duration: 0.9 }}
           className="font-serif italic text-lg md:text-xl text-brand-accent mb-5"
         >
-          {t('common.areGettingMarried', 'Are Getting Married')}
+          {t('common.areGettingMarried', `Join us to celebrate ${celebrant}'s 1st Birthday`)}
         </motion.p>
 
         <motion.div 
@@ -145,7 +169,7 @@ export default function Hero() {
         className="absolute bottom-16 z-20 flex flex-col items-center text-brand-primary/75 hover:text-brand-accent transition-colors duration-300 group cursor-pointer focus:outline-none"
       >
         <span className="font-sans text-[10px] uppercase tracking-[0.3em] font-semibold mb-2 opacity-80 group-hover:opacity-100 transition-opacity">
-          {t('hero.storyScroll', 'Our Story')}
+          {t('hero.storyScroll', 'Party Details')}
         </span>
         <ChevronDown className="w-5 h-5 animate-bounce text-brand-gold" />
       </motion.button>

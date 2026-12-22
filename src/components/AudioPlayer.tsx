@@ -25,6 +25,7 @@ export default function AudioPlayer() {
   };
 
   useEffect(() => {
+    if (!config.sections?.audioPlayer) return;
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = 0.45;
@@ -34,9 +35,10 @@ export default function AudioPlayer() {
         .then(() => setIsPlaying(true))
         .catch(() => handleAudioError());
     }
-  }, [sourceIndex]);
+  }, [sourceIndex, config.sections?.audioPlayer]);
 
   useEffect(() => {
+    if (!config.sections?.audioPlayer) return;
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = 0.45;

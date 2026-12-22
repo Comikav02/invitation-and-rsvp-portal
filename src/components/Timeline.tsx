@@ -39,15 +39,17 @@ export default function Timeline({ bgClass }: { bgClass?: string; key?: React.Ke
 
   const events = config.translations?.timeline?.events || [];
 
+  if (config.sections?.timeline === false) return null;
+
   return (
     <section id="timeline" className={`py-24 ${bgClass || 'bg-brand-cream'} linen-texture border-t border-[#E5E2D9]`}>
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center space-y-4 mb-20">
           <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-accent font-bold block animate-fade-in">
-            {config.sectionConfigs?.timeline?.title?.[language] || t('timeline.label', 'The Wedding Day')}
+            {config.sectionConfigs?.timeline?.title?.[language] || t('timeline.label', 'Party Schedule')}
           </span>
           <h2 className="font-serif text-3xl md:text-5xl text-brand-primary font-light tracking-wide leading-tight">
-            {config.sectionConfigs?.timeline?.subtitle?.[language] || t('timeline.title', 'Schedule of Events')}
+            {config.sectionConfigs?.timeline?.subtitle?.[language] || t('timeline.title', 'Order of Fun')}
           </h2>
           <div className="h-[1px] w-16 bg-[#E5E2D9] mx-auto opacity-80" />
         </div>

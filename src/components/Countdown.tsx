@@ -82,8 +82,8 @@ export default function Countdown({ bgClass }: { bgClass?: string; key?: React.K
           className="font-serif text-3xl md:text-5xl text-brand-primary font-light tracking-wide leading-tight"
         >
           {isPassed
-            ? t('countdown.headingHappilyMarried', 'Happily Married For')
-            : (config.sectionConfigs?.countdown?.subtitle?.[language] || t('countdown.heading', 'Until We Say "I Do"'))
+            ? t('countdown.headingHappilyMarried', 'Celebrating One Magical Year')
+            : (config.sectionConfigs?.countdown?.subtitle?.[language] || t('countdown.heading', 'Until the Birthday Party'))
           }
         </motion.h3>
         

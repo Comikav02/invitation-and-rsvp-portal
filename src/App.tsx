@@ -17,7 +17,7 @@ import { Menu, X, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function App() {
-  const { config, language, setLanguage, groom, bride, weddingDate, venueName, t, isTransitioning } = useLanguage();
+  const { config, language, setLanguage, celebrant, weddingDate, venueName, t, isTransitioning } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -76,7 +76,7 @@ export default function App() {
       <div className="fixed bottom-6 left-6 z-40 bg-brand-primary/95 backdrop-blur-md text-white border border-[#E5E2D9]/25 px-4 py-2.5 rounded-full text-[10px] sm:text-xs font-sans tracking-widest shadow-xl flex items-center gap-3 animate-fade-in">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
         <span className="font-serif select-none hidden sm:inline text-brand-gold font-bold">
-          {groom} &amp; {bride} • 2026 {language === 'am' ? 'መስከረም' : 'Sept'} 20
+          {celebrant} • {weddingDate}
         </span>
         {multilingualEnabled && (
           <>
@@ -113,7 +113,7 @@ export default function App() {
               scrolled ? 'text-brand-primary' : 'text-brand-cream'
             }`}
           >
-            {config.monagramInitials || 'A&K'}
+            {config.monagramInitials || celebrant.charAt(0) || 'Y'}
           </button>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -295,7 +295,7 @@ export default function App() {
         <Heart className="w-8 h-8 text-brand-gold mx-auto animate-pulse" />
         
         <h2 className="font-serif text-3xl text-brand-cream tracking-normal font-light">
-          {groom} <span className="font-sans text-[#E5E2D9] text-base align-middle font-light">{t('common.and', 'and')}</span> {bride}
+          {t('common.websiteTitle', `${celebrant}'s 1st Birthday`)}
         </h2>
         
         <p className="font-sans text-[10px] uppercase tracking-[0.25em] text-brand-gold font-bold">
@@ -305,10 +305,7 @@ export default function App() {
         <div className="h-[1px] w-24 bg-brand-gold/20 mx-auto" />
 
         <p className="font-body text-xs text-brand-cream/60 max-w-sm mx-auto leading-relaxed">
-          {language === 'am'
-            ? 'በደስታችን ቀን መገኘታችሁ ትልቅ ክብር አለው። የቃል ኪዳን ስነ-ስርዓታችን በጋራ እናከብር ዘንድ በፍቅር ተጋብዘዋል።'
-            : 'Designed with love. We cannot wait to celebrate our eternal union with all of our beloved friends and family. Thank you for being a part of our story!'
-          }
+          {t('common.areGettingMarried', `Join us to celebrate ${celebrant}'s 1st Birthday!`)}
         </p>
         
         <p className="font-sans text-[10px] uppercase tracking-wider text-brand-cream/45 pt-4">
@@ -352,7 +349,7 @@ export default function App() {
                 </div>
               </div>
               <p className="font-serif text-lg text-brand-primary tracking-widest italic antialiased">
-                {config.monagramInitials || 'A&K'}
+                {config.monagramInitials || celebrant.charAt(0) || 'Y'}
               </p>
               <div className="h-[1px] w-12 bg-brand-gold/30 mx-auto" stroke-width="0.5" />
               <p className="font-sans text-[10px] uppercase tracking-[0.3em] text-brand-primary/60 font-bold animate-pulse">

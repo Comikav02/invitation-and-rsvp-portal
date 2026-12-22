@@ -145,17 +145,17 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
       <div className="max-w-2xl mx-auto px-6 relative z-10">
         <div className="text-center space-y-4 mb-12">
           <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-accent font-bold">
-            {config.sectionConfigs?.rsvpform?.title?.[language] || t('calendar.title', 'The Invitation')}
+            {config.sectionConfigs?.rsvpform?.title?.[language] || t('calendar.title', 'Birthday RSVP')}
           </span>
           <h2 className="font-serif text-3xl md:text-5xl text-brand-primary font-light">
             {isSubmitted 
-              ? (language === 'am' ? 'ስለ ምላሽዎ እናመሰግናለን!' : 'Thank you for your response')
+              ? 'Thank you for your RSVP'
               : (config.sectionConfigs?.rsvpform?.subtitle?.[language] || t('calendar.heading', 'Kindly Respond'))
             }
           </h2>
           <div className="h-[1px] w-16 bg-[#E5E2D9] mx-auto" />
           <p className="font-body text-base text-[#4A4A4A]/70 max-w-sm mx-auto">
-            {t('calendar.sub', 'Please respond to help us plan coordinates beautifully.')}
+            {t('calendar.sub', 'Please RSVP to help us plan the birthday party.')}
           </p>
         </div>
 
@@ -182,14 +182,14 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder={t('rsvpForm.fullNamePl', 'e.g. Catherine Evans')}
+                  placeholder={t('rsvpForm.fullNamePl', 'e.g. Sarah Fernando')}
                   className="w-full bg-brand-cream/30 border border-[#E5E2D9] rounded-2xl px-4 py-3 text-sm font-sans focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/10 transition-all text-brand-primary"
                 />
               </div>
 
               <div className="space-y-3 relative z-10 flex flex-col">
                 <label className="font-sans text-[10px] uppercase tracking-wider text-brand-primary/60 font-bold block ml-1">
-                  {t('rsvpForm.attendingLabel', 'Will You Attend?')}
+                  {t('rsvpForm.attendingLabel', 'Will You Join the Party?')}
                 </label>
                 <div className="grid grid-cols-2 gap-4">
                   <motion.button
@@ -208,7 +208,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                         : 'bg-brand-cream/20 text-brand-primary/70 border-[#E5E2D9] hover:border-brand-primary/35'
                     }`}
                   >
-                    {t('rsvpForm.attendingYes', 'Gladly Accepts')}
+                    {t('rsvpForm.attendingYes', "Yes, We'll Be There!")}
                   </motion.button>
                   <motion.button
                     type="button"
@@ -224,7 +224,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                         : 'bg-brand-cream/20 text-brand-primary/70 border-[#E5E2D9] hover:border-brand-primary/35'
                     }`}
                   >
-                    {t('rsvpForm.attendingNo', 'Regretfully Declines')}
+                    {t('rsvpForm.attendingNo', "Sorry, Can't Make It")}
                   </motion.button>
                 </div>
               </div>
@@ -241,7 +241,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
                       <div className="space-y-1.5 flex flex-col justify-center">
                         <span className="font-sans text-[10px] uppercase tracking-wider text-brand-primary/60 font-bold block ml-1 mb-1">
-                          {t('rsvpForm.bringingGuest', 'Bringing a Guest?')}
+                          {t('rsvpForm.bringingGuest', 'Coming with Family?')}
                         </span>
                         <button
                           type="button"
@@ -257,15 +257,15 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                           }`}
                         >
                           {plusOne 
-                            ? t('rsvpForm.withGuest', 'Guest (Plus One) Included') 
-                            : t('rsvpForm.noGuest', 'No Plus One')
+                            ? t('rsvpForm.withGuest', 'Family / Guest Included') 
+                            : t('rsvpForm.noGuest', 'Just Me')
                           }
                         </button>
                       </div>
 
                       <div className="space-y-1.5 flex flex-col">
                         <label htmlFor="rsvp-partySize" className="font-sans text-[10px] uppercase tracking-wider text-brand-primary/60 font-bold block ml-1 mb-1">
-                          {t('rsvpForm.partySize', 'Total Party Size')}
+                          {t('rsvpForm.partySize', 'Total Number of Guests')}
                         </label>
                         <select
                           id="rsvp-partySize"
@@ -289,14 +289,14 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
                       <div className="space-y-1.5 flex flex-col">
                         <label htmlFor="rsvp-dietary" className="font-sans text-[10px] uppercase tracking-wider text-brand-primary/60 font-bold block ml-1 mb-1">
-                          {t('rsvpForm.dietary', 'Dietary Options')}
+                          {t('rsvpForm.dietary', 'Dietary Requirements')}
                         </label>
                         <input
                           id="rsvp-dietary"
                           type="text"
                           value={dietary}
                           onChange={(e) => setDietary(e.target.value)}
-                          placeholder={t('rsvpForm.dietaryPl', 'e.g. Vegetarian, Gluten-Free')}
+                          placeholder={t('rsvpForm.dietaryPl', 'e.g. Nut-free, Vegetarian, None')}
                           className="w-full bg-brand-cream/30 border border-[#E5E2D9] rounded-2xl px-4 py-3 text-sm font-sans focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/10 transition-all text-brand-primary"
                         />
                       </div>
@@ -304,7 +304,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                       <div className="space-y-1.5 flex flex-col">
                         <label htmlFor="rsvp-song" className="font-sans text-[10px] uppercase tracking-wider text-brand-primary/60 font-bold ml-1 mb-1 flex items-center gap-1">
                           <Music className="w-3.5 h-3.5 text-brand-accent" />
-                          <span>{t('rsvpForm.song', 'Song Request')}</span>
+                          <span>{t('rsvpForm.song', 'Kids / Party Song Request')}</span>
                         </label>
                         <input
                           id="rsvp-song"
@@ -330,12 +330,12 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                 {isSubmitting ? (
                   <>
                     <RefreshCw className="w-4 h-4 text-white animate-spin" />
-                    <span>{t('rsvpForm.saving', 'Submitting RSVP...')}</span>
+                    <span>{t('rsvpForm.saving', 'Sending RSVP...')}</span>
                   </>
                 ) : (
                   <>
                     <Heart className="w-4 h-4 text-white" />
-                    <span>{t('rsvpForm.submit', 'Submit RSVP Details')}</span>
+                    <span>{t('rsvpForm.submit', 'Send Birthday RSVP')}</span>
                   </>
                 )}
               </motion.button>
@@ -366,7 +366,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                   {t('rsvpForm.successHeading', 'Thank You, {name}!').replace('{name}', fullName)}
                 </h3>
                 <p className="font-sans text-[11px] text-brand-accent uppercase tracking-[0.2em] font-bold">
-                  {t('rsvpForm.successSub', 'Your response is safely recorded')}
+                  {t('rsvpForm.successSub', 'Your birthday RSVP is recorded')}
                 </p>
                 <div className="h-[1px] w-24 bg-[#E5E2D9] mx-auto" />
               </div>
@@ -379,7 +379,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
 
                   <div className="border-b border-[#E5E2D9] pb-3">
                     <p className="font-sans text-[9px] uppercase tracking-widest text-[#4A4A4A]/50 font-bold">
-                      {t('rsvpForm.digitalPass', 'DIGITAL RSVP PASS')}
+                      {t('rsvpForm.digitalPass', 'PARTY RSVP PASS')}
                     </p>
                     <p className="font-serif text-lg text-brand-primary mt-1 font-semibold">{invitationCode}</p>
                   </div>
@@ -387,20 +387,20 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                   <div className="grid grid-cols-2 gap-y-3 text-left text-[11px] font-sans">
                     <div>
                       <span className="text-[#4A4A4A]/60 block font-bold">
-                        {t('rsvpForm.digitalPassLabel', 'ATTENDEE')}
+                        {t('rsvpForm.digitalPassLabel', 'GUEST')}
                       </span>
                       <span className="text-brand-primary font-bold overflow-hidden text-ellipsis block whitespace-nowrap">{fullName}</span>
                     </div>
                     <div>
                       <span className="text-[#4A4A4A]/60 block font-bold">
-                        {t('rsvpForm.partyLabel', 'PARTY SIZE')}
+                        {t('rsvpForm.partyLabel', 'GUESTS')}
                       </span>
                       <span className="text-brand-primary font-bold">{guestsCount} {language === 'am' ? 'ሰው' : 'Guest(s)'}</span>
                     </div>
                     {dietary && (
                       <div className="col-span-2">
                         <span className="text-[#4A4A4A]/60 block font-bold">
-                          {t('rsvpForm.dietaryLabel', 'DIETARY REQUEST')}
+                          {t('rsvpForm.dietaryLabel', 'DIETARY NOTES')}
                         </span>
                         <span className="text-brand-primary font-bold italic">{dietary}</span>
                       </div>
@@ -408,7 +408,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                     {song && (
                       <div className="col-span-2">
                         <span className="text-[#4A4A4A]/60 block font-bold">
-                          {t('rsvpForm.songLabel', 'SONG REQUESTED')}
+                          {t('rsvpForm.songLabel', 'SONG REQUEST')}
                         </span>
                         <span className="text-brand-primary font-bold italic">“{song}”</span>
                       </div>
@@ -417,10 +417,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                 </div>
               ) : (
                 <p className="font-body text-sm text-[#4A4A4A]/70 italic py-4 max-w-xs mx-auto">
-                  {language === 'am' 
-                    ? 'በዕለቱ መገኘቶ ማሳወቅዎ እናመሰግናለን፤ በአካል ባይኖሩም ምርቃቶ አይለየን።' 
-                    : 'We will miss your presence on our sweet day, but we deeply appreciate your warm support and blessings.'
-                  }
+                  We will miss celebrating with you, and we send lots of love and warm birthday wishes!
                 </p>
               )}
 
@@ -428,7 +425,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                 <Users className="w-3.5 h-3.5 text-brand-accent" />
                 <span>
                   {backendStatus === 'sheet' 
-                    ? t('rsvpForm.sheetStored', 'Sent to the organizers') 
+                    ? t('rsvpForm.sheetStored', 'Sent to the birthday family') 
                     : t('rsvpForm.localStored', 'Saved Offline (Demo Mode)')
                   }
                 </span>
@@ -441,7 +438,7 @@ export default function RsvpForm({ bgClass }: { bgClass?: string; key?: React.Ke
                   onClick={resetForm}
                   className="inline-flex items-center gap-2 border border-[#E5E2D9] hover:border-brand-accent bg-white text-brand-primary px-6 py-2.5 rounded-full font-sans text-[11px] uppercase tracking-widest font-bold transition-colors shadow-sm cursor-pointer"
                 >
-                  <span>{t('rsvpForm.editBtn', 'Edit Response')}</span>
+                  <span>{t('rsvpForm.editBtn', 'Edit RSVP')}</span>
                 </motion.button>
               </div>
             </motion.div>

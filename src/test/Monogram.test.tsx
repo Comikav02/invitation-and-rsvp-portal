@@ -5,8 +5,9 @@ import Monogram from '../components/Monogram';
 
 const mockUseLanguage = vi.fn(() => ({
   config: {
-    monagramInitials: 'G&M',
+    monagramInitials: 'Y',
   },
+  celebrant: 'Yuveen',
   language: 'en',
   t: (key: string, def: string) => def || key,
 }));
@@ -21,7 +22,7 @@ describe('Monogram component tests', () => {
     const textElement = container.querySelector('text');
     
     expect(textElement).toBeInTheDocument();
-    expect(textElement?.textContent).toBe('G&M');
+    expect(textElement?.textContent).toBe('Y');
 
     const svgElement = container.querySelector('svg');
     expect(svgElement).toHaveAttribute('width', '120');

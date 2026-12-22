@@ -47,13 +47,13 @@ export default function Intro() {
   const images = [
     {
       url: config.introImages?.engagement,
-      caption: t('intro.photo1Caption', 'The moment she said yes'),
-      title: t('intro.engagementTitle', 'The Engagement')
+      caption: t('intro.photo1Caption', 'Our sweetest smile'),
+      title: t('intro.engagementTitle', 'First Year')
     },
     {
       url: config.introImages?.adventure,
-      caption: t('intro.photo2Caption', 'Laughter in the countryside'),
-      title: t('intro.adventureTitle', 'The Adventure')
+      caption: t('intro.photo2Caption', 'Growing up so fast'),
+      title: t('intro.adventureTitle', 'Little Milestones')
     }
   ];
 
@@ -105,7 +105,7 @@ export default function Intro() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-serif text-3xl md:text-5xl text-brand-primary tracking-normal mb-2 pt-4">
-            {t('intro.title', 'A Celebration of Love')}
+            {t('intro.title', 'A Celebration of One Year')}
           </h2>
           <div className="h-[1px] w-24 bg-brand-gold/60 mx-auto mt-4" />
         </motion.div>
@@ -117,7 +117,7 @@ export default function Intro() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="font-body text-lg md:text-xl text-brand-primary leading-relaxed max-w-2xl mx-auto italic"
         >
-          {t('intro.quote', '"Once in a while, right in the middle of an ordinary life, love gives us a fairy tale."')}
+          {t('intro.quote', '"Let\'s make her first birthday extra special together!"')}
         </motion.p>
 
         <motion.p
@@ -127,7 +127,7 @@ export default function Intro() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="font-body text-base md:text-lg text-brand-primary/80 lg:text-center leading-relaxed max-w-2xl mx-auto"
         >
-          {t('intro.para1', 'We invite you to join us, our most cherished family and friends, as we exchange vows.')}
+          {t('intro.para1', 'Join us to celebrate this special 1st birthday with love, laughter, and sweet treats.')}
         </motion.p>
 
         <motion.div
@@ -144,7 +144,7 @@ export default function Intro() {
             className="inline-flex items-center gap-2 border border-brand-accent/50 text-brand-accent hover:border-brand-primary hover:text-brand-primary px-8 py-3 rounded-full font-sans text-xs uppercase tracking-widest font-semibold transition-colors duration-300 shadow-sm cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-brand-accent" />
-            <span>{t('intro.readBtn', 'Read Our Story')}</span>
+            <span>{t('intro.readBtn', 'Read More')}</span>
           </motion.button>
         </motion.div>
 
@@ -231,7 +231,7 @@ export default function Intro() {
                           transition={{ duration: 0.5 }}
                         >
                           <span className="font-sans text-[8.5px] sm:text-[10px] tracking-[0.3em] uppercase text-brand-gold font-extrabold block mb-1.5 animate-pulse">
-                            {t('intro.proposalSubtitle', 'THE PROPOSAL // 01')}
+                            {t('intro.proposalSubtitle', 'FIRST SMILE // 01')}
                           </span>
                           <h4 className="font-serif italic text-base sm:text-xl text-white drop-shadow-md leading-tight">
                             {images[0].caption}
@@ -289,7 +289,7 @@ export default function Intro() {
                           transition={{ duration: 0.5 }}
                         >
                           <span className="font-sans text-[8.5px] sm:text-[10px] tracking-[0.3em] uppercase text-brand-gold font-extrabold block mb-1.5 animate-pulse">
-                            {t('intro.adventureSubtitle', 'THE ADVENTURE // 02')}
+                            {t('intro.adventureSubtitle', 'MILESTONES // 02')}
                           </span>
                           <h4 className="font-serif italic text-base sm:text-xl text-white drop-shadow-md leading-tight">
                             {images[1].caption}
@@ -362,7 +362,7 @@ export default function Intro() {
               <div className="space-y-6 text-center pt-4">
                 <Monogram size={80} className="opacity-90 mx-auto" />
                 <h3 className="font-serif text-2xl md:text-3xl text-brand-primary">
-                  {t('intro.modalTitle', 'How We Met & Got Engaged')}
+                  {t('intro.modalTitle', 'First Year Highlights')}
                 </h3>
                 <div className="h-[1px] w-16 bg-brand-gold/60 mx-auto" />
 
@@ -381,7 +381,7 @@ export default function Intro() {
                     whileTap={{ scale: 0.98 }}
                     className="bg-brand-primary text-white hover:bg-brand-accent px-6 py-2.5 rounded-full font-sans text-xs uppercase tracking-widest font-semibold transition-colors shadow-sm cursor-pointer"
                   >
-                    {t('intro.closeBtn', 'Close Story')}
+                    {t('intro.closeBtn', 'Close')}
                   </motion.button>
                 </div>
               </div>

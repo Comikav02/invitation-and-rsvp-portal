@@ -9,32 +9,32 @@ const mockConfig = {
     timeline: {
       events: [
         {
-          id: 'evt-ceremony',
-          time: { en: '3:00 PM', am: '9:00 ሰዓት' },
-          title: { en: 'Religious Covenant', am: 'የቃልኪዳን ስነ-ስርዓት' },
-          description: { en: 'Vows exchange at the church garden.', am: 'የጋብቻ ቃልኪዳን በቤተክርስቲያን።' },
+          id: 'evt-welcome',
+          time: { en: '11:00 AM', am: '5:00 ሰዓት' },
+          title: { en: 'Welcome & Fairy Garden Arrival' },
+          description: { en: 'Come say hello and settle into the backyard garden.' },
           iconName: 'Heart',
         },
         {
-          id: 'evt-reception',
-          time: { en: '6:00 PM', am: '12:00 ሰዓት' },
-          title: { en: 'Grand Banquet', am: 'የክብር እራት' },
-          description: { en: 'Dinner, drinks and dance.', am: 'የባህል ጭፈራ እና የራት ድግስ።' },
+          id: 'evt-lunch',
+          time: { en: '12:00 PM', am: '6:00 ሰዓት' },
+          title: { en: 'Birthday Lunch & Treats' },
+          description: { en: 'Enjoy casual bites, refreshing drinks, and sweet snacks.' },
           iconName: 'Utensils',
         }
       ]
     }
   },
   timelineImages: {
-    'evt-ceremony': [
+    'evt-welcome': [
       'https://images.unsplash.com/photo-1?q=80',
       'https://images.unsplash.com/photo-2?q=80'
     ]
   },
   sectionConfigs: {
     timeline: {
-      title: { en: 'The Wedding Day' },
-      subtitle: { en: 'Schedule of Events' },
+      title: { en: 'Party Schedule' },
+      subtitle: { en: 'Order of Fun' },
     }
   }
 };
@@ -63,26 +63,26 @@ describe('Timeline timeline schedule tests', () => {
   it('correctly maps and renders configuration schedule lists', () => {
     render(<Timeline />);
 
-    expect(screen.getByText('The Wedding Day')).toBeInTheDocument();
-    expect(screen.getByText('Schedule of Events')).toBeInTheDocument();
+    expect(screen.getByText('Party Schedule')).toBeInTheDocument();
+    expect(screen.getByText('Order of Fun')).toBeInTheDocument();
     
     // Check both event titles
-    expect(screen.getByText('Religious Covenant')).toBeInTheDocument();
-    expect(screen.getByText('Grand Banquet')).toBeInTheDocument();
+    expect(screen.getByText('Welcome & Fairy Garden Arrival')).toBeInTheDocument();
+    expect(screen.getByText('Birthday Lunch & Treats')).toBeInTheDocument();
 
     // Check descriptions
-    expect(screen.getByText('Vows exchange at the church garden.')).toBeInTheDocument();
-    expect(screen.getByText('Dinner, drinks and dance.')).toBeInTheDocument();
+    expect(screen.getByText('Come say hello and settle into the backyard garden.')).toBeInTheDocument();
+    expect(screen.getByText('Enjoy casual bites, refreshing drinks, and sweet snacks.')).toBeInTheDocument();
 
     // Event time tags
-    expect(screen.getByText('3:00 PM')).toBeInTheDocument();
-    expect(screen.getByText('6:00 PM')).toBeInTheDocument();
+    expect(screen.getByText('11:00 AM')).toBeInTheDocument();
+    expect(screen.getByText('12:00 PM')).toBeInTheDocument();
   });
 
   it('correctly behaves when slide carousels are interactive and toggled with buttons', () => {
     render(<Timeline />);
 
-    // Since 'evt-ceremony' has 2 images, it should define pagination buttons
+    // Since 'evt-welcome' has 2 images, it should define pagination buttons
     const prevButton = screen.getByLabelText('Previous Slide');
     const nextButton = screen.getByLabelText('Next Slide');
 

@@ -8,8 +8,7 @@ interface LanguageContextType {
   language: string;
   setLanguage: (lang: string) => void;
   t: (path: string, defaultValue?: string) => string;
-  groom: string;
-  bride: string;
+  celebrant: string;
   weddingDate: string;
   weddingDateFormatted: string;
   weddingTime: string;
@@ -27,7 +26,7 @@ function validateConfig(parsed: any): { valid: boolean; errors: string[] } {
     return { valid: false, errors: ['Configuration is not an object'] };
   }
 
-  const translatables = ['groomName', 'brideName', 'weddingDate', 'weddingDateFormatted', 'weddingTime', 'venueName', 'venueLocation'];
+  const translatables = ['celebrantName', 'weddingDate', 'weddingDateFormatted', 'weddingTime', 'venueName', 'venueLocation'];
   for (const field of translatables) {
     if (parsed[field] !== undefined && (typeof parsed[field] !== 'object' || parsed[field] === null)) {
       errors.push(`"${field}" must be an object (e.g. { en: "Name", am: "ስም" })`);
@@ -171,8 +170,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
             ...(parsed.theme || {}),
           },
           translations: JSON.parse(JSON.stringify(DEFAULT_CONFIG.translations || {})), // Deep-cloned fallback translations
-          groomName: { ...DEFAULT_CONFIG.groomName },
-          brideName: { ...DEFAULT_CONFIG.brideName },
+          celebrantName: { ...DEFAULT_CONFIG.celebrantName },
           weddingDate: { ...DEFAULT_CONFIG.weddingDate },
           weddingDateFormatted: { ...DEFAULT_CONFIG.weddingDateFormatted },
           weddingTime: { ...DEFAULT_CONFIG.weddingTime },
@@ -200,7 +198,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
                     for (const sKey of Object.keys(sourceItem)) {
                       if (sKey !== 'id' && typeof sourceItem[sKey] !== 'string') {
                         targetItem[sKey] = {};
-                      } else if (sKey === 'iconName' || sKey === 'category') {
+                      } else if (sKey === 'iconName' || sKey === 'category' || sKey === 'hex') {
                         targetItem[sKey] = sourceItem[sKey];
                       }
                     }
@@ -208,7 +206,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
                   }
                   
                   for (const sKey of Object.keys(sourceItem)) {
-                    if (sKey === 'id' || sKey === 'iconName' || sKey === 'category') {
+                    if (sKey === 'id' || sKey === 'iconName' || sKey === 'category' || sKey === 'hex') {
+                      if (sKey === 'hex' && typeof sourceItem[sKey] === 'string') {
+                        targetItem[sKey] = sourceItem[sKey];
+                      }
                       continue;
                     }
                     if (typeof sourceItem[sKey] === 'string') {
@@ -263,7 +264,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
             if (langParsed && typeof langParsed === 'object') {
               // 1. Merge top-level translatable fields
               const translatables = [
-                'groomName', 'brideName', 'weddingDate', 'weddingDateFormatted', 
+                'celebrantName', 'weddingDate', 'weddingDateFormatted', 
                 'weddingTime', 'venueName', 'venueLocation', 'venueDescription'
               ];
               for (const field of translatables) {
@@ -433,12 +434,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return obj[lang] || obj['en'] || fallback;
   };
 
-  const groom = safeTranslateKey(config.groomName, language, 'Abresh');
-  const bride = safeTranslateKey(config.brideName, language, 'Kal');
-  const weddingDate = safeTranslateKey(config.weddingDate, language, 'September 20, 2026');
-  const weddingDateFormatted = safeTranslateKey(config.weddingDateFormatted, language, 'Sunday, Sept 20, 2026');
-  const weddingTime = safeTranslateKey(config.weddingTime, language, '6:00 PM UTC');
-  const venueName = safeTranslateKey(config.venueName, language, 'Feleke Teka');
+  const celebrant = safeTranslateKey(config.celebrantName, language, 'Yuveen');
+  const weddingDate = safeTranslateKey(config.weddingDate, language, '16 January 2027');
+  const weddingDateFormatted = safeTranslateKey(config.weddingDateFormatted, language, 'Saturday, 16 January 2027');
+  const weddingTime = safeTranslateKey(config.weddingTime, language, '11:00 AM (AEST)');
+  const venueName = safeTranslateKey(config.venueName, language, 'Backyard of our home, 18 Chermside Street, Hendra');
   const venueLocation = safeTranslateKey(config.venueLocation, language, '');
 
   useEffect(() => {
@@ -509,11 +509,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (customTitle && customTitle !== 'common.websiteTitle') {
         document.title = customTitle;
       } else {
-        const connector = language === 'am' ? ' እና ' : ' & ';
-        document.title = `${groom}${connector}${bride}`;
+        document.title = `${celebrant}'s 1st Birthday`;
       }
     }
-  }, [language, loading, groom, bride]);
+  }, [language, loading, celebrant]);
 
   return (
     <LanguageContext.Provider
@@ -522,8 +521,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         language,
         setLanguage,
         t,
-        groom,
-        bride,
+        celebrant,
         weddingDate,
         weddingDateFormatted,
         weddingTime,
@@ -537,7 +535,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         <div className="min-h-screen linen-texture flex flex-col items-center justify-center space-y-4 animate-fade-in bg-brand-cream select-none">
           <div className="w-12 h-12 rounded-full border-2 border-brand-accent/20 border-t-brand-accent animate-spin" />
           <p className="font-sans text-[10px] uppercase tracking-[0.25em] text-brand-primary/60 font-medium">
-            Loading Invitation...
+            Loading Party Invitation...
           </p>
         </div>
       ) : (

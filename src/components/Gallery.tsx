@@ -178,8 +178,8 @@ export default function Gallery({ bgClass }: { bgClass?: string; key?: React.Key
           >
             {filteredImages.map((img, index) => {
               const isActive = index === activeIndex;
-              const cardTitle = img.title?.[language] || img.title?.en || t('gallery.defaultImgTitle', 'Gilded Marriage Path');
-              const cardDesc = img.description?.[language] || img.description?.en || t('gallery.defaultImgDesc', 'A beautifully curated snapshot');
+              const cardTitle = img.title?.[language] || img.title?.en || t('gallery.defaultImgTitle', 'Sweet Birthday Moment');
+              const cardDesc = img.description?.[language] || img.description?.en || t('gallery.defaultImgDesc', 'A special memory from the first year');
               const cardTag = img.badge?.[language] || img.badge?.en || t('gallery.defaultImgTag', 'GALLERY');
 
               return (
@@ -218,7 +218,7 @@ export default function Gallery({ bgClass }: { bgClass?: string; key?: React.Key
                       height: 'min(115vw, 470px)'
                     }}
                   >
-                    {/* Background Wedding Image */}
+                    {/* Background Birthday Image */}
                     {(() => {
                       const opt = getOptimizedImageProps(img.url, 800, 1100);
                       return (
@@ -388,7 +388,7 @@ export default function Gallery({ bgClass }: { bgClass?: string; key?: React.Key
                       sizes="(max-width: 768px) 100vw, 80vw"
                       width={opt.width}
                       height={opt.height}
-                      alt="Wedding memory preview"
+                      alt="Birthday memory preview"
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.95 }}
@@ -410,10 +410,10 @@ export default function Gallery({ bgClass }: { bgClass?: string; key?: React.Key
                 {filteredImages[lightboxIndex].badge?.[language] || filteredImages[lightboxIndex].badge?.en || t('gallery.defaultImgTag', 'GALLERY')}
               </span>
               <p className="font-sans text-xs text-white tracking-widest leading-relaxed mb-1 font-serif text-lg">
-                {filteredImages[lightboxIndex].title?.[language] || filteredImages[lightboxIndex].title?.en || t('gallery.defaultImgTitle', 'Gilded Marriage Path')}
+                {filteredImages[lightboxIndex].title?.[language] || filteredImages[lightboxIndex].title?.en || t('gallery.defaultImgTitle', 'Sweet Birthday Moment')}
               </p>
               <p className="font-sans text-[11px] text-white/60 tracking-wider">
-                {filteredImages[lightboxIndex].description?.[language] || filteredImages[lightboxIndex].description?.en || t('gallery.defaultImgDesc', 'A beautifully curated snapshot')}
+                {filteredImages[lightboxIndex].description?.[language] || filteredImages[lightboxIndex].description?.en || t('gallery.defaultImgDesc', 'A special memory from the first year')}
               </p>
             </div>
           </motion.div>

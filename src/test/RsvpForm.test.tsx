@@ -10,8 +10,8 @@ const mockConfig = {
   },
   sectionConfigs: {
     rsvpform: {
-      title: { en: 'The Invitation', am: 'የግብዣ ካርድ' },
-      subtitle: { en: 'Kindly Respond', am: 'የምላሽ ቅጽ' },
+      title: { en: 'Birthday RSVP' },
+      subtitle: { en: 'Kindly Respond' },
     },
   },
   googleSheetsRsvpUrl: 'https://api.sheets.com/rsvp',
@@ -55,17 +55,17 @@ describe('RsvpForm validation & UI state logic tests', () => {
     render(<RsvpForm />);
 
     expect(screen.getByText('Kindly Respond')).toBeInTheDocument();
-    expect(screen.getByPlaceholderText('e.g. Catherine Evans')).toBeInTheDocument();
-    expect(screen.getByText('Gladly Accepts')).toBeInTheDocument();
-    expect(screen.getByText('Regretfully Declines')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('e.g. Sarah Fernando')).toBeInTheDocument();
+    expect(screen.getByText("Yes, We'll Be There!")).toBeInTheDocument();
+    expect(screen.getByText("Sorry, Can't Make It")).toBeInTheDocument();
   });
 
   it('prevents form submission or transition if attending is not selected', async () => {
     render(<RsvpForm />);
-    const nameInput = screen.getByPlaceholderText('e.g. Catherine Evans');
+    const nameInput = screen.getByPlaceholderText('e.g. Sarah Fernando');
     fireEvent.change(nameInput, { target: { value: 'Daniel Craig' } });
 
-    const submitBtn = screen.getByText('Submit RSVP Details');
+    const submitBtn = screen.getByText('Send Birthday RSVP');
     fireEvent.click(submitBtn);
 
     // Form shouldn't transition since attending is null
@@ -76,13 +76,13 @@ describe('RsvpForm validation & UI state logic tests', () => {
     render(<RsvpForm />);
 
     // Tapping attending yes
-    const yesBtn = screen.getByText('Gladly Accepts');
+    const yesBtn = screen.getByText("Yes, We'll Be There!");
     fireEvent.click(yesBtn);
 
     // Sub-options for guest count and preferences should be displayed
     await waitFor(() => {
-      expect(screen.getByText('Bringing a Guest?')).toBeInTheDocument();
-      expect(screen.getByText('Total Party Size')).toBeInTheDocument();
+      expect(screen.getByText('Coming with Family?')).toBeInTheDocument();
+      expect(screen.getByText('Total Number of Guests')).toBeInTheDocument();
       expect(screen.getByPlaceholderText('Song Title & Artist')).toBeInTheDocument();
     });
 
@@ -104,18 +104,18 @@ describe('RsvpForm validation & UI state logic tests', () => {
     render(<RsvpForm />);
     
     // Fill values
-    const nameInput = screen.getByPlaceholderText('e.g. Catherine Evans');
+    const nameInput = screen.getByPlaceholderText('e.g. Sarah Fernando');
     fireEvent.change(nameInput, { target: { value: 'John Wick' } });
 
-    const yesBtn = screen.getByText('Gladly Accepts');
+    const yesBtn = screen.getByText("Yes, We'll Be There!");
     fireEvent.click(yesBtn);
 
-    const submitBtn = screen.getByText('Submit RSVP Details');
+    const submitBtn = screen.getByText('Send Birthday RSVP');
     fireEvent.click(submitBtn);
 
     // Wait for submission response and transition to success panel
     await waitFor(() => {
-      expect(screen.getByText('DIGITAL RSVP PASS')).toBeInTheDocument();
+      expect(screen.getByText('PARTY RSVP PASS')).toBeInTheDocument();
       // "Thank You, John Wick!" using dynamic replaces
       expect(screen.getByText('Thank You, John Wick!')).toBeInTheDocument();
     });
@@ -132,7 +132,7 @@ describe('RsvpForm validation & UI state logic tests', () => {
     expect(fetchSpy).toHaveBeenCalled();
   });
 
-  it('resets local responses when clicking Edit Response', async () => {
+  it('resets local responses when clicking Edit RSVP', async () => {
     // Inject existing answer directly to simulation storage
     localStorage.setItem('wedding_user_rsvp', JSON.stringify({
       fullName: 'Alice Mercer',
@@ -144,15 +144,15 @@ describe('RsvpForm validation & UI state logic tests', () => {
     render(<RsvpForm />);
 
     // Verify view loads as initially submitted
-    expect(screen.getByText('We will miss your presence on our sweet day, but we deeply appreciate your warm support and blessings.')).toBeInTheDocument();
+    expect(screen.getByText('We will miss celebrating with you, and we send lots of love and warm birthday wishes!')).toBeInTheDocument();
 
-    const editBtn = screen.getByRole('button', { name: /Edit Response/i });
+    const editBtn = screen.getByRole('button', { name: /Edit RSVP/i });
     fireEvent.click(editBtn);
 
     // Back to clean form state
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Catherine Evans')).toHaveValue('');
-      expect(screen.queryByText('We will miss your presence')).not.toBeInTheDocument();
+      expect(screen.getByPlaceholderText('e.g. Sarah Fernando')).toHaveValue('');
+      expect(screen.queryByText('We will miss celebrating with you')).not.toBeInTheDocument();
     });
 
     expect(localStorage.getItem('wedding_user_rsvp')).toBeNull();

@@ -37,12 +37,12 @@ const generateCalendarDays = (targetDate: Date) => {
 };
 
 export default function SaveTheDate({ bgClass }: { bgClass?: string; key?: React.Key }) {
-  const { config, language, groom, bride, t } = useLanguage();
+  const { config, language, celebrant, t } = useLanguage();
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   if (!config.sections?.saveTheDate) return null;
 
-  const targetDate = new Date(config.countdownTarget || "2026-09-20T16:00:00Z");
+  const targetDate = new Date(config.countdownTarget || "2027-01-16T01:00:00Z");
   const isAmharic = language === 'am';
 
   const ethCalendar = generateEthiopianCalendarDays(targetDate);
@@ -61,26 +61,27 @@ export default function SaveTheDate({ bgClass }: { bgClass?: string; key?: React
   const weekdays = t('calendar.weekdays', 'Su,Mo,Tu,We,Th,Fr,Sa').split(',');
 
   const handleAddToCalendar = () => {
-    trackEvent('add_to_calendar', 'engagement', `${groom} & ${bride} Wedding`);
+    trackEvent('add_to_calendar', 'engagement', `${celebrant}'s 1st Birthday Party`);
     const formatToICS = (d: Date) => {
       const pad = (n: number) => n.toString().padStart(2, '0');
       return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
     };
 
     const startStr = formatToICS(targetDate);
-    const endDate = new Date(targetDate.getTime() + 10 * 60 * 60 * 1000); // 10 hours later
+    const endDate = new Date(targetDate.getTime() + 4 * 60 * 60 * 1000); // 4 hours later
     const endStr = formatToICS(endDate);
 
+    const venue = config.venueName?.[language] || 'Party Venue';
     const calendarEvent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'BEGIN:VEVENT',
       'CLASS:PUBLIC',
-      `DESCRIPTION:${groom} & ${bride} Wedding Celebration inside ${config.venueName?.[language] || 'Wedding Hall'}.`,
+      `DESCRIPTION:${celebrant}'s 1st Birthday Party at ${venue}.`,
       `DTSTART:${startStr}`,
       `DTEND:${endStr}`,
-      `LOCATION:${config.venueName?.[language] || 'Wedding Hall'}`,
-      `SUMMARY:${groom} & ${bride} Wedding Celebration`,
+      `LOCATION:${venue}`,
+      `SUMMARY:${celebrant}'s 1st Birthday Party`,
       'TRANSP:OPAQUE',
       'END:VEVENT',
       'END:VCALENDAR'
@@ -89,7 +90,7 @@ export default function SaveTheDate({ bgClass }: { bgClass?: string; key?: React
     const blob = new Blob([calendarEvent], { type: 'text/calendar;charset=utf-8' });
     const link = document.createElement('a');
     link.href = window.URL.createObjectURL(blob);
-    link.setAttribute('download', `${groom}_${bride}_Wedding_Invite.ics`);
+    link.setAttribute('download', `${celebrant}_1st_Birthday_Invite.ics`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -160,7 +161,7 @@ export default function SaveTheDate({ bgClass }: { bgClass?: string; key?: React
                 {language === 'am' ? amharicMonthYear : englishMonthYear}
               </h3>
               <p className="font-sans text-[10px] text-brand-accent uppercase tracking-wider font-bold">
-                {groom} &amp; {bride} {t('calendar.weddingOf', 'Wedding')}
+                {celebrant}&apos;s {t('calendar.weddingOf', '1st Birthday Party')}
               </p>
             </div>
 
@@ -215,7 +216,7 @@ export default function SaveTheDate({ bgClass }: { bgClass?: string; key?: React
 
             <div className="mt-4 pt-3 border-t border-[#E5E2D9] text-center">
               <p className="font-serif italic text-xs text-brand-accent">
-                {t('calendar.sundayCelebration', 'Sunday—The celebration begins.')}
+                {t('calendar.sundayCelebration', 'Saturday—The birthday party begins.')}
               </p>
             </div>
           </div>

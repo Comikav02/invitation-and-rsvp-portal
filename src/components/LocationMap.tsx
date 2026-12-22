@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Compass, Car, Map as MapIcon, ArrowUpRight, Check } from 'lucide-react';
+import { MapPin, Compass, Shirt, Map as MapIcon, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../LanguageContext';
 import { motion } from 'motion/react';
 import { trackEvent } from '../utils/analytics';
@@ -10,6 +10,9 @@ export default function LocationMap({ bgClass }: { bgClass?: string; key?: React
   const addressQuery = config.addressQuery || '';
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressQuery)}`;
   const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(addressQuery)}`;
+
+  const dressCodeColours: Array<{ id?: string; name?: Record<string, string>; hex?: string }> =
+    config.translations?.location?.dressCode?.colours || [];
 
   if (!config.sections?.location) return null;
 
@@ -74,10 +77,10 @@ export default function LocationMap({ bgClass }: { bgClass?: string; key?: React
           className="lg:col-span-5 space-y-6 text-center lg:text-left order-2 lg:order-2"
         >
           <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-accent font-bold block animate-fade-in">
-            {config.sectionConfigs?.location?.title?.[language] || t('location.label', 'The Location')}
+            {config.sectionConfigs?.location?.title?.[language] || t('location.label', 'Party Location')}
           </span>
           <h2 className="font-serif text-3xl md:text-5xl text-brand-primary font-light tracking-wide leading-tight">
-            {config.sectionConfigs?.location?.subtitle?.[language] || t('location.title', 'Feleke Teka Wedding Hall')}
+            {config.sectionConfigs?.location?.subtitle?.[language] || t('location.title', 'Party Venue')}
           </h2>
           <div className="h-[1px] w-16 bg-[#E5E2D9] mx-auto lg:mx-0 opacity-80" />
           
@@ -110,14 +113,14 @@ export default function LocationMap({ bgClass }: { bgClass?: string; key?: React
               className="flex items-start gap-4"
             >
               <div className="w-10 h-10 rounded-full bg-brand-primary/5 flex items-center justify-center text-brand-accent flex-shrink-0">
-                <Car className="w-4 h-4" />
+                <Shirt className="w-4 h-4" />
               </div>
               <div>
                 <p className="font-sans text-xs uppercase tracking-wider text-brand-primary font-bold">
-                  {t('location.pinLabel', 'The Venue Location')}
+                  {t('location.dressCode.label', 'Dress Code')}
                 </p>
                 <p className="font-body text-sm text-brand-primary/80 mt-0.5">
-                  {t('location.byCarText', 'Secure parking is provided inside the north gates starting at 12:00 PM.')}
+                  {t('location.dressCode.attire', t('location.pinLabel', ''))}
                 </p>
               </div>
             </motion.div>
@@ -154,6 +157,59 @@ export default function LocationMap({ bgClass }: { bgClass?: string; key?: React
           </div>
         </motion.div>
       </div>
+
+      {/* Dress Code Card */}
+      {dressCodeColours.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="max-w-3xl mx-auto px-6 mt-14"
+        >
+          <div className="bg-white rounded-3xl border border-[#E5E2D9] shadow-sm px-6 py-8 md:px-10 md:py-9 text-center space-y-5">
+            <div className="flex flex-col items-center space-y-2">
+              <div className="w-11 h-11 rounded-full bg-brand-primary/5 flex items-center justify-center text-brand-accent">
+                <Shirt className="w-5 h-5" />
+              </div>
+              <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-accent font-bold">
+                {t('location.dressCode.label')}
+              </span>
+              <h3 className="font-serif text-2xl md:text-3xl text-brand-primary font-light">
+                {t('location.dressCode.attire')}
+              </h3>
+            </div>
+
+            <div className="h-[1px] w-16 bg-[#E5E2D9] mx-auto opacity-80" />
+
+            <p className="font-sans text-[10px] uppercase tracking-[0.25em] text-brand-primary/60 font-bold">
+              {t('location.dressCode.coloursLabel')}
+            </p>
+
+            <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-8 pt-1">
+              {dressCodeColours.map((colour, index) => {
+                const colourName = colour.name?.[language] || colour.name?.en || '';
+                return (
+                  <div
+                    key={colour.id || index}
+                    className="flex flex-col items-center gap-2 min-w-[64px]"
+                  >
+                    <span
+                      aria-label={colourName}
+                      title={colourName}
+                      className="w-8 h-8 rounded-full border border-[#E5E2D9] shadow-sm block"
+                      style={{ backgroundColor: colour.hex }}
+                    />
+                    <span className="font-sans text-[10px] tracking-wide text-brand-primary/75 font-medium">
+                      {colourName}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+      )}
     </section>
   );
 }
