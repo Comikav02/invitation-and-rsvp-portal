@@ -1,0 +1,95 @@
+# Core Birthday Invitation Portal Configuration (Yuveen's 1st Birthday)
+
+# Theme and Colors (Soft watercolor fairy-garden palette)
+theme:
+  primaryColor: "#8E5BA6"         # Soft fairy purple (headings, buttons, contrast text)
+  accentColor: "#F4B6CF"          # Blush pink (highlights, dividers, indicators)
+  goldColor: "#E6B566"            # Warm crown gold (pagination, accents, counters)
+  creamColor: "#FFF6F0"           # Warm cream backdrop
+  creamDarkColor: "#FBE9EC"       # Soft blush card/panel background
+  sageColor: "#A9B98A"            # Fairy-garden sage green
+  sageLightColor: "#F3F0E6"       # Light parchment/sage borders and panels
+  primaryFont: "Playball"         # Soft handwritten script for headings (Google Fonts)
+  secondaryFont: "Quicksand"      # Friendly rounded font for nav, labels, and buttons
+  bodyFont: "Patrick Hand"        # Soft handwritten font for readable body text
+
+# General Identifier Marks
+monagramInitials: "Y"
+
+# Countdown Target Date (ISO-8601 UTC)
+# 2027-01-16T01:00:00Z = Saturday, 16 January 2027, 11:00 AM AEST (Brisbane, UTC+10)
+countdownTarget: "2027-01-16T01:00:00Z"
+
+# Address query for Google/Apple Maps directions
+addressQuery: "18 Chermside Street, Hendra"
+
+# Integrations and External URLs (leave IDs as placeholders)
+formspreeId: "YOUR_FORMSPREE_ID"
+googleSheetsRsvpUrl: "https://script.google.com/macros/s/placeholder/exec"
+backgroundMusicUrl: ""
+youtubeVideoId: ""
+telegramUrl: ""
+googleAnalyticsId: "G-XXXXXXXXXX" # Optional GA4 Measurement ID
+
+# Section Toggles and Ordering (key order sets vertical page order)
+sections:
+  audioPlayer: false
+  story: false
+  countdown: true
+  videoPreview: false
+  saveTheDate: true
+  location: true
+  timeline: false
+  gallery: true
+  memoryShare: false
+  guestbook: true
+  rsvpForm: true
+
+# Section Navbar Visibility
+sectionConfigs:
+  story:
+    showInNavBar: false
+  countdown:
+    showInNavBar: false
+  videopreview:
+    showInNavBar: false
+  savethedate:
+    showInNavBar: true
+  timeline:
+    showInNavBar: false
+  gallery:
+    showInNavBar: true
+  location:
+    showInNavBar: true
+  memoryshare:
+    showInNavBar: false
+  guestbook:
+    showInNavBar: true
+  rsvpform:
+    showInNavBar: true
+
+# Multi-lingual Configuration (OFF — English only)
+multilingual:
+  enabled: false
+  defaultLanguage: "en"
+  languages:
+    - code: "en"
+      label: "EN"
+
+# Hero Background Images (replace with Yuveen's birthday portraits)
+heroImages:
+  - "/images/invitation-reference.jpeg"
+
+# Unused while story section is OFF
+introImages:
+  engagement: ""
+  adventure: ""
+
+# Gallery Images (replace with Yuveen's photos; localized text lives in en.yaml)
+galleryImages:
+  - id: "gal-1"
+    url: "/images/invitation-reference.jpeg"
+    category: "moments"
+
+# Unused while timeline section is OFF
+timelineImages: {}

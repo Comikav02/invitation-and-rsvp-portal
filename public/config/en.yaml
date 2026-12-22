@@ -1,0 +1,236 @@
+# English (en) Language Configuration — Yuveen's 1st Birthday
+
+# Celebrant & Party Details
+# Note: src/ still reads legacy groomName/brideName until Stage 2 replaces them with celebrantName.
+celebrantName: "Yuveen"
+# Note: weddingDate/weddingDateFormatted/weddingTime keep legacy key names so LanguageContext loads them until Stage 2 renames them.
+weddingDate: "16 January 2027"
+weddingDateFormatted: "Saturday, 16 January 2027"
+weddingTime: "11:00 AM (AEST)"
+venueName: "Backyard of our home, 18 Chermside Street, Hendra"
+venueLocation: "Backyard of our home, 18 Chermside Street, Hendra"
+venueDescription: "Join us to celebrate Yuveen's 1st Birthday! Let's make her first birthday extra special together!"
+
+# Section Titles Configuration
+sectionConfigs:
+  story:
+    title: "Yuveen's Story"
+    subtitle: "Our Little Fairy"
+  countdown:
+    title: "Counting Down"
+    subtitle: "Until Yuveen Turns One"
+  videopreview:
+    title: "First Year Highlights"
+    subtitle: "Magical Moments"
+  savethedate:
+    title: "Save the Date"
+    subtitle: "A little fairy is turning One!\n16 January 2027"
+  timeline:
+    title: "Party Schedule"
+    subtitle: "Order of Fun"
+  gallery:
+    title: "Little Fairy Moments"
+    subtitle: "Yuveen's First Year"
+  location:
+    title: "Party Location"
+    subtitle: "Backyard of our home"
+  memoryshare:
+    title: "Share Party Photos"
+    subtitle: "Birthday Memory Box"
+  guestbook:
+    title: "Birthday Wishes"
+    subtitle: "Leave a Wish for Yuveen"
+  rsvpform:
+    title: "Birthday RSVP"
+    subtitle: "Kindly Respond"
+
+# Gallery Metadata Translations
+galleryImages:
+  gal-1:
+    title: "Our Little Fairy Turns One"
+    description: "Join us to celebrate Yuveen's 1st Birthday"
+    badge: "FIRST BIRTHDAY"
+
+# Family Wishes Notes (displayed beside the Birthday Wishes form)
+familyRegistryNotes:
+  parent-1:
+    author: "With Love from Mummy & Daddy"
+    text: "Our sweetest little fairy has brought so much sunshine, giggles, and wonder into our lives this past year. Let's make her first birthday extra special together!"
+    role: "Yuveen's Parents"
+  parent-2:
+    author: "Warm Wishes"
+    text: "Leave a sweet birthday note on the left for little Yuveen to read and treasure as she grows up."
+    role: "Birthday Wishes Book"
+
+# Localized UI Dictionary Translations
+translations:
+  common:
+    websiteTitle: "Yuveen's 1st Birthday"
+    and: ""
+    saveTheDate: "Save the Date"
+    areGettingMarried: "Join us to celebrate Yuveen's 1st Birthday"
+    rsvpBtn: "RSVP NOW"
+    viewMap: "View Map"
+    days: "Days"
+    hours: "Hours"
+    minutes: "Minutes"
+    seconds: "Seconds"
+    languageSelected: "English"
+  hero:
+    storyScroll: "Party Details"
+    saveDate: "A little fairy is turning One!"
+  nav:
+    story: "Story"
+    calendar: "Save the Date"
+    timeline: "Schedule"
+    gallery: "Gallery"
+    location: "Location"
+    guestbook: "Birthday Wishes"
+    rsvp: "RSVP"
+    rsvpQuick: "RSVP Now"
+  intro:
+    title: "A little fairy is turning One!"
+    quote: '"Let''s make her first birthday extra special together!"'
+    para1: "Join us in the backyard of our home to celebrate Yuveen's 1st Birthday with love, laughter, fairy-garden magic, and sweet treats."
+    readBtn: "Read More"
+    closeBtn: "Close"
+    photo1Caption: "Our sweetest smile"
+    photo2Caption: "Growing up so fast"
+    modalTitle: "Yuveen's First Year"
+    modalBody1: "<strong>One Magical Year:</strong> Twelve months of tiny giggles, happy milestones, and endless cuddles."
+    modalBody2: "<strong>Come Celebrate:</strong> Saturday, 16 January 2027 at 11:00 AM in the backyard of our home, 18 Chermside Street, Hendra."
+    modalFooter: '"Let''s make her first birthday extra special together!"'
+  countdown:
+    heading: "Until Yuveen Turns One"
+    headingHappilyMarried: "Celebrating One Magical Year"
+    label: "Counting Down"
+    days: "Days"
+    hours: "Hours"
+    minutes: "Minutes"
+    seconds: "Seconds"
+  videoPreview:
+    label: "First Year Highlights"
+    title: "Magical Moments"
+    tagline: "A sweet look back at Yuveen's very first year."
+  calendar:
+    title: "Save the Date"
+    heading: "Kindly Respond"
+    sub: "Please RSVP to help us plan Yuveen's 1st birthday party. Let's make her first birthday extra special together!"
+    weekdays: "Su,Mo,Tu,We,Th,Fr,Sa"
+    addedSuccess: "Added to calendar!"
+    addToCalendar: "Add to Calendar"
+    downloadIcsTip: "• Downloads .ics file"
+    weddingOf: "1st Birthday Party"
+    sundayCelebration: "Saturday, 16 January 2027 at 11:00 AM — Backyard of our home"
+    defaultSubtitle: "Save the Sixteenth\nof January"
+  timeline:
+    label: "Party Schedule"
+    title: "Order of Fun"
+    events:
+      - id: "t1"
+        time: "11:00 AM"
+        title: "Welcome & Fairy Garden Arrival"
+        description: "Come say hello and settle into the backyard garden."
+        iconName: "Heart"
+      - id: "t2"
+        time: "12:00 PM"
+        title: "Birthday Lunch & Treats"
+        description: "Enjoy casual bites, refreshing drinks, and sweet snacks."
+        iconName: "Utensils"
+      - id: "t3"
+        time: "1:00 PM"
+        title: "Cake Cutting & Photos"
+        description: "Sing Happy Birthday to Yuveen and capture special memories."
+        iconName: "Music"
+  gallery:
+    label: "Little Fairy Moments"
+    title: "Yuveen's First Year"
+    all: "View All"
+    engagement: "Milestones"
+    adventure: "Smiles"
+    moments: "Fairy Garden"
+    of: "of"
+    defaultImgTitle: "Sweet Fairy Moment"
+    defaultImgDesc: "A special memory from Yuveen's first year"
+    defaultImgTag: "FIRST YEAR"
+    expandPhoto: "View Photo"
+    archiveStatus: "MOMENT {index} OF {total}"
+    lightboxHeader: "Photo Preview"
+  location:
+    label: "Party Location"
+    title: "Backyard of our home"
+    pinLabel: "Dress Code: Casual Attire"
+    byCarLabel: "Dress Code"
+    byCarText: "Suggested colours: Beige, White, Blush Pink, Lavender, Sage Green."
+    addressLabel: "Address"
+    interactiveMap: "Interactive Map"
+    clickToLoad: "Click below to load the map for 18 Chermside Street, Hendra"
+    showMapBtn: "View Map"
+    dressCode:
+      label: "Dress Code"
+      attire: "Casual Attire"
+      coloursLabel: "Suggested Colours"
+      colours:
+        - id: "beige"
+          name: "Beige"
+          hex: "#E6D5C3"
+        - id: "white"
+          name: "White"
+          hex: "#FFFFFF"
+        - id: "blush-pink"
+          name: "Blush Pink"
+          hex: "#F4B6CF"
+        - id: "lavender"
+          name: "Lavender"
+          hex: "#D7BCE8"
+        - id: "sage-green"
+          name: "Sage Green"
+          hex: "#A9B98A"
+  memoryShare:
+    label: "Share Party Photos"
+    title: "Birthday Memory Box"
+    desc: "Share your favourite snapshots from Yuveen's 1st birthday party with the family!"
+    btnText: "Open Memory Box"
+    familyLabel: "With Love"
+    familyTitle: "Notes for Little Yuveen"
+    familyDesc: "Sweet birthday wishes from family and friends celebrating her first year."
+    wishLabel: "Birthday Wishes"
+    wishTitle: "Leave a Wish for Yuveen"
+    wishDesc: "Let's make her first birthday extra special together! Write a sweet note below for Yuveen."
+    inputName: "Your Name"
+    inputEmail: "Your Email Address"
+    inputWish: "Your Birthday Wish"
+    placeholderName: "e.g. Aunty Maya"
+    placeholderEmail: "e.g. maya@example.com"
+    placeholderWish: "Write your sweet birthday wish for Yuveen here..."
+    btnSend: "Send Birthday Wish"
+    success: "Birthday wish sent! Thank you for celebrating Yuveen."
+    sending: "Sending Wish..."
+    errorGeneric: "A network error occurred. Please try again."
+  rsvpForm:
+    fullName: "Full Name"
+    fullNamePl: "e.g. Sarah Fernando"
+    email: "Email Address"
+    attendingLabel: "Will You Join the Party?"
+    attendingYes: "Yes, We'll Be There!"
+    attendingNo: "Sorry, Can't Make It"
+    bringingGuest: "Coming with Family?"
+    withGuest: "Family / Guest Included"
+    noGuest: "Just Me"
+    partySize: "Total Number of Guests"
+    dietary: "Dietary Requirements"
+    dietaryPl: "e.g. Nut-free, Vegetarian, None"
+    song: "Kids / Party Song Request"
+    songPl: "Song Title & Artist"
+    submit: "Send Birthday RSVP"
+    successHeading: "Thank You, {name}!"
+    successSub: "Your birthday RSVP is recorded"
+    digitalPass: "PARTY RSVP PASS"
+    digitalPassLabel: "GUEST"
+    partyLabel: "GUESTS"
+    dietaryLabel: "DIETARY NOTES"
+    songLabel: "SONG REQUEST"
+    editBtn: "Edit RSVP"
+    saving: "Sending RSVP..."
+    sheetStored: "Sent to Yuveen's family"
+    localStored: "Saved Offline (Demo Mode)"
