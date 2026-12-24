@@ -14,7 +14,9 @@ export function getOptimizedImageProps(url: string, baseWidth = 800, baseHeight 
   }
 
   const isUnsplash = url.includes('images.unsplash.com');
-  let src = url;
+  let src = url.startsWith('/') && !url.startsWith('//')
+   ? ((import.meta as any).env?.BASE_URL || '/').replace(/\/$/, '') + url
+   : url;
   let srcSet: string | undefined = undefined;
 
   if (isUnsplash) {
