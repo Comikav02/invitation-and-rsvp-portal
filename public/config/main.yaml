@@ -24,7 +24,7 @@ countdownTarget: "2027-01-16T01:00:00Z"
 addressQuery: "18 Chermside Street, Hendra"
 
 # Integrations and External URLs (leave IDs as placeholders)
-formspreeId: "YOUR_FORMSPREE_ID"
+formspreeId: "mkjbpdqb"
 googleSheetsRsvpUrl: "https://script.google.com/macros/s/placeholder/exec"
 backgroundMusicUrl: ""
 youtubeVideoId: ""
