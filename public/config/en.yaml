@@ -4,8 +4,8 @@
 # Note: src/ still reads legacy groomName/brideName until Stage 2 replaces them with celebrantName.
 celebrantName: "Yuveen"
 # Note: weddingDate/weddingDateFormatted/weddingTime keep legacy key names so LanguageContext loads them until Stage 2 renames them.
-weddingDate: "16 January 2027"
-weddingDateFormatted: "Saturday, 16 January 2027"
+weddingDate: "17 January 2027"
+weddingDateFormatted: "Saturday, 17 January 2027"
 weddingTime: "11:00 AM (AEST)"
 venueName: "Backyard of our home, 18 Chermside Street, Hendra"
 venueLocation: "Backyard of our home, 18 Chermside Street, Hendra"
@@ -24,7 +24,7 @@ sectionConfigs:
     subtitle: "Magical Moments"
   savethedate:
     title: "Save the Date"
-    subtitle: "A little fairy is turning One!\n16 January 2027"
+    subtitle: "Our little flower is turning One!\n17 January 2027"
   timeline:
     title: "Party Schedule"
     subtitle: "Order of Fun"
@@ -78,7 +78,7 @@ translations:
     languageSelected: "English"
   hero:
     storyScroll: "Party Details"
-    saveDate: "A little fairy is turning One!"
+    saveDate: "Our little flower is turning One!"
   nav:
     story: "Story"
     calendar: "Save the Date"
@@ -89,7 +89,7 @@ translations:
     rsvp: "RSVP"
     rsvpQuick: "RSVP Now"
   intro:
-    title: "A little fairy is turning One!"
+    title: "Our little flower is turning One!"
     quote: '"Let''s make her first birthday extra special together!"'
     para1: "Join us in the backyard of our home to celebrate Yuveen's 1st Birthday with love, laughter, fairy-garden magic, and sweet treats."
     readBtn: "Read More"
@@ -98,7 +98,7 @@ translations:
     photo2Caption: "Growing up so fast"
     modalTitle: "Yuveen's First Year"
     modalBody1: "<strong>One Magical Year:</strong> Twelve months of tiny giggles, happy milestones, and endless cuddles."
-    modalBody2: "<strong>Come Celebrate:</strong> Saturday, 16 January 2027 at 11:00 AM in the backyard of our home, 18 Chermside Street, Hendra."
+    modalBody2: "<strong>Come Celebrate:</strong> Saturday, 17 January 2027 at 11:00 AM in the backyard of our home, 18 Chermside Street, Hendra."
     modalFooter: '"Let''s make her first birthday extra special together!"'
   countdown:
     heading: "Until Yuveen Turns One"
@@ -121,7 +121,7 @@ translations:
     addToCalendar: "Add to Calendar"
     downloadIcsTip: "• Downloads .ics file"
     weddingOf: "1st Birthday Party"
-    sundayCelebration: "Saturday, 16 January 2027 at 11:00 AM — Backyard of our home"
+    sundayCelebration: "Saturday, 17 January 2027 at 11:00 AM — Backyard of our home"
     defaultSubtitle: "Save the Sixteenth\nof January"
   timeline:
     label: "Party Schedule"
