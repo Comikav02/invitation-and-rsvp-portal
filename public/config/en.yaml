@@ -186,6 +186,9 @@ translations:
         - id: "sage-green"
           name: "Sage Green"
           hex: "#A9B98A"
+        - id: "orange"
+          name: "Orange"
+          hex: "#F4A261"
   memoryShare:
     label: "Share Party Photos"
     title: "Birthday Memory Box"
