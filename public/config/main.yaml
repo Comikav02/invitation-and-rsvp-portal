@@ -18,7 +18,7 @@ monagramInitials: "Y"
 
 # Countdown Target Date (ISO-8601 UTC)
 # 2027-01-16T01:00:00Z = Saturday, 16 January 2027, 11:00 AM AEST (Brisbane, UTC+10)
-countdownTarget: "2027-01-16T11:00:00+10:00"
+countdownTarget: "2027-01-17T11:00:00+10:00"
 
 # Address query for Google/Apple Maps directions
 addressQuery: "18 Chermside Street, Hendra"
