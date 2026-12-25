@@ -88,16 +88,13 @@ introImages:
 # Gallery Images (replace with Yuveen's photos; localized text lives in en.yaml)
 galleryImages:
   - id: "gal-1"
-    url: "/images/invitation-reference.jpeg"
+    url: "/images/Yuveen 3.jpeg"
     category: "moments"
   - id: "gal-2"
     url: "/images/Yuveen 1.jpeg"
     category: "moments"
   - id: "gal-3"
     url: "/images/Yuveen 2.jpeg"
-    category: "moments"
-  - id: "gal-4"
-    url: "/images/Yuveen 3.jpeg"
     category: "moments"
   - id: "gal-5"
     url: "/images/Yuveen 4.jpeg"
