@@ -29,7 +29,7 @@ sectionConfigs:
     title: "Party Schedule"
     subtitle: "Order of Fun"
   gallery:
-    title: "Little Fairy Moments"
+    title: "Little Flower Moments"
     subtitle: "Yuveen's First Year"
   location:
     title: "Party Location"
@@ -143,7 +143,7 @@ translations:
         description: "Sing Happy Birthday to Yuveen and capture special memories."
         iconName: "Music"
   gallery:
-    label: "Little Fairy Moments"
+    label: "Little Flower Moments"
     title: "Yuveen's First Year"
     all: "View All"
     engagement: "Milestones"
