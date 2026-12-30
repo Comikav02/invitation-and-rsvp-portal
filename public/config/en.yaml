@@ -78,7 +78,7 @@ translations:
     languageSelected: "English"
   hero:
     storyScroll: "Party Details"
-    saveDate: "Our little bloom of joy is turning One!"
+    saveDate: "Our little bloom of joy is turning One Please join us to celebrate on"
   nav:
     story: "Story"
     calendar: "Save the Date"
@@ -89,7 +89,7 @@ translations:
     rsvp: "RSVP"
     rsvpQuick: "RSVP Now"
   intro:
-    title: "Our little bloom of joy is turning One!"
+    title: "Our little flower is turning One!"
     quote: '"Let''s make her first birthday extra special together!"'
     para1: "Join us in the backyard of our home to celebrate Yuveen's 1st Birthday with love, laughter, fairy-garden magic, and sweet treats."
     readBtn: "Read More"
@@ -98,7 +98,7 @@ translations:
     photo2Caption: "Growing up so fast"
     modalTitle: "Yuveen's First Year"
     modalBody1: "<strong>One Magical Year:</strong> Twelve months of tiny giggles, happy milestones, and endless cuddles."
-    modalBody2: "<strong>Come Celebrate:</strong> Sunday, 17 January 2027 at 11:00 AM in the backyard of our home, 18 Chermside Street, Hendra."
+    modalBody2: "<strong>Come Celebrate:</strong> Sunday, 17 January 2027 at <b>11:00 AM</b> in the backyard of our home, 18 Chermside Street, Hendra."
     modalFooter: '"Let''s make her first birthday extra special together!"'
   countdown:
     heading: "Until Yuveen Turns One"
