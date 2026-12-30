@@ -24,12 +24,12 @@ sectionConfigs:
     subtitle: "Magical Moments"
   savethedate:
     title: "Save the Date"
-    subtitle: "Our little flower is turning One Please join us to celebrate on \n17 January 2027"
+    subtitle: "Our little flower is turning One!\n17 January 2027"
   timeline:
     title: "Party Schedule"
     subtitle: "Order of Fun"
   gallery:
-    title: "Little Flower Moments"
+    title: "Little Fairy Moments"
     subtitle: "Yuveen's First Year"
   location:
     title: "Party Location"
@@ -47,7 +47,7 @@ sectionConfigs:
 # Gallery Metadata Translations
 galleryImages:
   gal-1:
-    title: "Our Little Flower"
+    title: "Our Little Fairy Turns One"
     description: "Join us to celebrate Yuveen's 1st Birthday"
     badge: "FIRST BIRTHDAY"
 
@@ -78,7 +78,7 @@ translations:
     languageSelected: "English"
   hero:
     storyScroll: "Party Details"
-    saveDate: "Our little flower is turning One Please join us to celebrate on"
+    saveDate: "Our little bloom of joy is turning One!"
   nav:
     story: "Story"
     calendar: "Save the Date"
@@ -89,7 +89,7 @@ translations:
     rsvp: "RSVP"
     rsvpQuick: "RSVP Now"
   intro:
-    title: "Our little flower is turning One!"
+    title: "Our little bloom of joy is turning One!"
     quote: '"Let''s make her first birthday extra special together!"'
     para1: "Join us in the backyard of our home to celebrate Yuveen's 1st Birthday with love, laughter, fairy-garden magic, and sweet treats."
     readBtn: "Read More"
@@ -98,7 +98,7 @@ translations:
     photo2Caption: "Growing up so fast"
     modalTitle: "Yuveen's First Year"
     modalBody1: "<strong>One Magical Year:</strong> Twelve months of tiny giggles, happy milestones, and endless cuddles."
-    modalBody2: "<strong>Come Celebrate:</strong> Sunday, 17 January 2027 at <b style="color: maroon;">11:00 AM</b> in the backyard of our home, 18 Chermside Street, Hendra."
+    modalBody2: "<strong>Come Celebrate:</strong> Sunday, 17 January 2027 at 11:00 AM in the backyard of our home, 18 Chermside Street, Hendra."
     modalFooter: '"Let''s make her first birthday extra special together!"'
   countdown:
     heading: "Until Yuveen Turns One"
@@ -143,14 +143,14 @@ translations:
         description: "Sing Happy Birthday to Yuveen and capture special memories."
         iconName: "Music"
   gallery:
-    label: "Little Flower Moments"
+    label: "Little Fairy Moments"
     title: "Yuveen's First Year"
     all: "View All"
     engagement: "Milestones"
     adventure: "Smiles"
     moments: "Fairy Garden"
     of: "of"
-    defaultImgTitle: "A Little Bloom Of Joy"
+    defaultImgTitle: "Sweet Fairy Moment"
     defaultImgDesc: "A special memory from Yuveen's first year"
     defaultImgTag: "FIRST YEAR"
     expandPhoto: "View Photo"
