@@ -24,7 +24,7 @@ sectionConfigs:
     subtitle: "Magical Moments"
   savethedate:
     title: "Save the Date"
-    subtitle: "Our little flower is turning One!\n17 January 2027"
+    subtitle: "Our little flower is turning One Please join us to celebrate on \n17 January 2027"
   timeline:
     title: "Party Schedule"
     subtitle: "Order of Fun"
@@ -47,7 +47,7 @@ sectionConfigs:
 # Gallery Metadata Translations
 galleryImages:
   gal-1:
-    title: "Our Little Fairy Turns One"
+    title: "Our Little Flower"
     description: "Join us to celebrate Yuveen's 1st Birthday"
     badge: "FIRST BIRTHDAY"
 
@@ -78,7 +78,7 @@ translations:
     languageSelected: "English"
   hero:
     storyScroll: "Party Details"
-    saveDate: "Our little bloom of joy is turning One Please join us to celebrate on"
+    saveDate: "Our little flower is turning One Please join us to celebrate on"
   nav:
     story: "Story"
     calendar: "Save the Date"
@@ -98,7 +98,7 @@ translations:
     photo2Caption: "Growing up so fast"
     modalTitle: "Yuveen's First Year"
     modalBody1: "<strong>One Magical Year:</strong> Twelve months of tiny giggles, happy milestones, and endless cuddles."
-    modalBody2: "<strong>Come Celebrate:</strong> Sunday, 17 January 2027 at <b>11:00 AM</b> in the backyard of our home, 18 Chermside Street, Hendra."
+    modalBody2: "<strong>Come Celebrate:</strong> Sunday, 17 January 2027 at <b style="color: maroon;">11:00 AM</b> in the backyard of our home, 18 Chermside Street, Hendra."
     modalFooter: '"Let''s make her first birthday extra special together!"'
   countdown:
     heading: "Until Yuveen Turns One"
@@ -150,7 +150,7 @@ translations:
     adventure: "Smiles"
     moments: "Fairy Garden"
     of: "of"
-    defaultImgTitle: "Sweet Fairy Moment"
+    defaultImgTitle: "A Little Bloom Of Joy"
     defaultImgDesc: "A special memory from Yuveen's first year"
     defaultImgTag: "FIRST YEAR"
     expandPhoto: "View Photo"
