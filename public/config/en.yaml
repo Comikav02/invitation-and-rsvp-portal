@@ -29,7 +29,7 @@ sectionConfigs:
     title: "Party Schedule"
     subtitle: "Order of Fun"
   gallery:
-    title: "Little Fairy Moments"
+    title: "Little Flower Moments"
     subtitle: "Yuveen's First Year"
   location:
     title: "Party Location"
@@ -47,7 +47,7 @@ sectionConfigs:
 # Gallery Metadata Translations
 galleryImages:
   gal-1:
-    title: "Our Little Fairy Turns One"
+    title: "Our Little Flower Turns One"
     description: "Join us to celebrate Yuveen's 1st Birthday"
     badge: "FIRST BIRTHDAY"
 
@@ -143,14 +143,14 @@ translations:
         description: "Sing Happy Birthday to Yuveen and capture special memories."
         iconName: "Music"
   gallery:
-    label: "Little Fairy Moments"
+    label: "Little Flower Moments"
     title: "Yuveen's First Year"
     all: "View All"
     engagement: "Milestones"
     adventure: "Smiles"
     moments: "Fairy Garden"
     of: "of"
-    defaultImgTitle: "Sweet Fairy Moment"
+    defaultImgTitle: "A Little Bloom Of Joy"
     defaultImgDesc: "A special memory from Yuveen's first year"
     defaultImgTag: "FIRST YEAR"
     expandPhoto: "View Photo"
