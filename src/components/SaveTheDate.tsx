@@ -216,7 +216,20 @@ export default function SaveTheDate({ bgClass }: { bgClass?: string; key?: React
 
             <div className="mt-4 pt-3 border-t border-[#E5E2D9] text-center">
               <p className="font-serif italic text-xs text-brand-accent">
-                {t('calendar.sundayCelebration', 'Saturday—The birthday party begins.')}
+                {String(t('calendar.sundayCelebration', 'Sunday—The birthday party begins.'))
+                  .split(/(11:00 AM)/)
+                  .map((part, i) =>
+                    part === '11:00 AM' ? (
+                      <span
+                        key={i}
+                        className="font-sans not-italic font-bold text-lg text-[#800000] whitespace-nowrap"
+                      >
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    )
+                  )}
               </p>
             </div>
           </div>
